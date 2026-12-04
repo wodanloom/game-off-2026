@@ -308,6 +308,7 @@ internal static partial class StoryGraphBuilder
         Node<OnPlayerModifier>(Fields(("Check", s_Distance), ("Compare", NumberCompare.AtLeast), ("Value", meters)), set);
 
     // A reset cycle: the day starts again, keeping the songs, the journal and the Devil's progress.
-    private static Spec Restart() =>
-        Node<ResetCycleAction>(Fields(("KeepsDevilProgress", true), ("KeepsJournalProgress", true)));
+    // with a chapter, its title shows at the top as the new day fades in, the first time only
+    private static Spec Restart(string chapter = "", string chapterName = "") =>
+        Node<ResetCycleAction>(Fields(("KeepsDevilProgress", true), ("KeepsJournalProgress", true), ("Chapter", chapter), ("ChapterName", chapterName)));
 }

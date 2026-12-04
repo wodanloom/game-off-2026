@@ -127,7 +127,7 @@ public class InputMover : MonoBehaviour
         if (startResetTrigger)
         {
             resetCycleTimer += Time.deltaTime;
-            ScreenFade.To(resetCycleTimer / resetCyclePressedTime);
+            ScreenFade.To(resetCycleTimer / resetCyclePressedTime, saving: true);
             if (resetCycleTimer >= resetCyclePressedTime)
             {
                 NpcWorld.Instance.RequestReset();

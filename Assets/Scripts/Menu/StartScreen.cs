@@ -42,7 +42,7 @@ public class StartScreen : MonoBehaviour
         if (FindAnyObjectByType<Intro>() == null)
         {
             CharacterTime.SetState(TimeState.Running);
-            ScreenFade.To(0f, fadeSeconds);
+            ScreenFade.To(0f, fadeSeconds, saving: true);
         }
         Destroy(gameObject);
     }

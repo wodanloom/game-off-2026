@@ -160,6 +160,7 @@ public struct StateEffect
     public StatePattern pattern;
     public bool resetsCycle;
     public bool forgetsDevil, forgetsJournal; // a hard reset: both
+    public string chapter, chapterName;       // shown as the new day fades in, once per chapter
     public ScriptedEvent scriptedEvent; // set: starts it instead of changing a state
     public string sound;                // set: plays this FMOD event at the NPC instead of changing a state
 }

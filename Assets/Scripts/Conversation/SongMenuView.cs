@@ -20,6 +20,8 @@ public class SongMenuView : MonoBehaviour
     public struct SongOption
     {
         public string title;
+        public string from;
+        public UnityEngine.Sprite icon;
         public string reason;
         public bool pickable;
     }
@@ -151,34 +153,37 @@ public class SongMenuView : MonoBehaviour
         RectTransform songContent = Column(new Vector2(ColumnX, top), top - bottom, out songScroll);
         y = Headroom;
         UnityEngine.Sprite sheet = style.ArtOf(BubbleType.Song).pattern;
-        for (int i = 0; i < options.Count; i++)
-        {
-            SongOption option = options[i];
-            bool shiny = string.IsNullOrEmpty(option.reason);
-            string text = shiny ? $"<wave>{option.title}</wave>" : $"{option.title}\n<size=70%><i>{option.reason}</i></size>";
-            Color fill = shiny ? new Color(0.2f, 0.08f, 0.26f, 0.96f) : new Color(0.13f, 0.13f, 0.15f, 0.9f);
-            Color accent = shiny ? style.ShinyColor : new Color(0.5f, 0.5f, 0.55f);
-            y += AddCard(songContent, text, null, 28f, ColumnWidth - 20f, new Vector2(0f, -y), 70f, shiny ? 5f : 0f,
-                fill, accent, shiny, shiny ? sheet : null) + Gap;
-            if (!shiny || !option.pickable) continue; // the pause menu: only looked at, so nothing hovers
-
-            Card card = cards[cards.Count - 1];
-            var pointer = card.rect.gameObject.AddComponent<CardPointer>();
-            pointer.entered = () => card.hovered = true;
-            pointer.exited = () => card.hovered = false;
-            int index = i;
-            songs.Add(card);
-            songIndex.Add(index);
-            int position = songs.Count - 1;
-            pointer.entered += () => selected = position;
-            pointer.exited += () => { if (selected == position) selected = -1; };
-            pointer.clicked = () => choose?.Invoke(index);
-        }
+        for (int i = 0; i < options.Count; i++) y += AddSong(songContent, options[i], i, y, sheet) + Gap;
         songContent.sizeDelta = new Vector2(0f, y + 20f);
         if (onReset != null) AddReset();
 
         selected = -1; // nothing lit until hovered or picked with the keys
         openedAt = Time.unscaledTime;
+    }
+
+    private float AddSong(RectTransform parent, SongOption option, int index, float y, UnityEngine.Sprite sheet)
+    {
+        bool shiny = string.IsNullOrEmpty(option.reason);
+        string text = shiny ? $"<wave>{option.title}</wave>" : option.title;
+        if (!string.IsNullOrEmpty(option.from)) text += $"\n<size=70%>from <b>{option.from}</b></size>";
+        if (!shiny) text += $"\n<size=70%><i>{option.reason}</i></size>";
+        Color fill = shiny ? new Color(0.2f, 0.08f, 0.26f, 0.96f) : new Color(0.13f, 0.13f, 0.15f, 0.9f);
+        Color accent = shiny ? style.ShinyColor : new Color(0.5f, 0.5f, 0.55f);
+        float height = AddCard(parent, text, option.icon, 28f, ColumnWidth - 20f, new Vector2(0f, -y), 70f, shiny ? 5f : 0f,
+            fill, accent, shiny, shiny ? sheet : null);
+        if (!shiny || !option.pickable) return height; // the pause menu: only looked at, so nothing hovers
+
+        Card card = cards[cards.Count - 1];
+        var pointer = card.rect.gameObject.AddComponent<CardPointer>();
+        pointer.entered = () => card.hovered = true;
+        pointer.exited = () => card.hovered = false;
+        songs.Add(card);
+        songIndex.Add(index);
+        int position = songs.Count - 1;
+        pointer.entered += () => selected = position;
+        pointer.exited += () => { if (selected == position) selected = -1; };
+        pointer.clicked = () => choose?.Invoke(index);
+        return height;
     }
 
     // the same menu as last time: back to the top, nothing hovered, entering again
@@ -194,7 +199,7 @@ public class SongMenuView : MonoBehaviour
     {
         var key = new System.Text.StringBuilder(devilLine).Append('\n').Append(resets);
         foreach (Entry entry in journal) key.Append('\n').Append(entry.from).Append('\t').Append(entry.text);
-        foreach (SongOption option in options) key.Append('\n').Append(option.title).Append('\t').Append(option.reason).Append(option.pickable);
+        foreach (SongOption option in options) key.Append('\n').Append(option.from).Append('\t').Append(option.title).Append('\t').Append(option.reason).Append(option.pickable);
         return key.ToString();
     }
 

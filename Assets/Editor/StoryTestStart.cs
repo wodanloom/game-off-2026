@@ -51,7 +51,7 @@ internal static class StoryTestStart
                 Debug.LogError($"[Story] No song with the id \"{id}\". Rebuild the story graph.");
                 continue;
             }
-            if (!Player.Runner.progress.songs.Contains(song)) Player.Runner.progress.songs.Add(song);
+            if (!Player.Runner.progress.songs.Contains(song)) Player.Runner.progress.Give(song, StoryGraphBuilder.SongGiver(id));
             given.Add(song.Title);
         }
         List<JournalEntry> journal = StoryGraphBuilder.JournalBefore(Chapter);

@@ -10,6 +10,8 @@ public partial class ResetCycleAction : StateAction
 {
     [SerializeReference] public BlackboardVariable<bool> KeepsDevilProgress = new(true);
     [SerializeReference] public BlackboardVariable<bool> KeepsJournalProgress = new(true);
+    [SerializeReference] public BlackboardVariable<string> Chapter = new("");
+    [SerializeReference] public BlackboardVariable<string> ChapterName = new("");
 
 
     protected override Status OnStart()
@@ -25,6 +27,8 @@ public partial class ResetCycleAction : StateAction
             resetsCycle = true,
             forgetsDevil = !KeepsDevilProgress.ValueOrDefault(true),
             forgetsJournal = !KeepsJournalProgress.ValueOrDefault(true),
+            chapter = Chapter?.Value,
+            chapterName = ChapterName?.Value,
         };
         SetStateAction.Register(this, State.data.characterRole, effect, waitForInteraction: true);
         return Status.Success;

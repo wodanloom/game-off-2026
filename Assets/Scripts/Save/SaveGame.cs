@@ -15,6 +15,7 @@ public class SaveData
     public List<string> heard = new();    // Conversation.KeyText
     public List<JournalEntry> journal = new();
     public List<string> songs = new();    // Song.Id
+    public List<Role> songsFrom = new();
     public List<string> devilHeard = new();
 
     // nothing taken or heard yet, e.g. right after a hard reset: loading it would only skip the intro

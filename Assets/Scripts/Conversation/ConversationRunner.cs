@@ -627,6 +627,7 @@ public class ConversationRunner : MonoBehaviour, IRewindable
     {
         save.journal = new List<JournalEntry>(progress.journal);
         save.songs = progress.songs.ConvertAll(song => song.Id);
+        save.songsFrom = new List<Role>(progress.songsFrom);
         save.devilHeard = heard.Select(Conversation.KeyText).Where(text => text != null).ToList();
     }
 
@@ -634,11 +635,12 @@ public class ConversationRunner : MonoBehaviour, IRewindable
     public void LoadFrom(SaveData save)
     {
         Song[] songs = Resources.FindObjectsOfTypeAll<Song>();
-        progress = new PlayerProgress
+        progress = new PlayerProgress { journal = new List<JournalEntry>(save.journal) };
+        for (int i = 0; i < save.songs.Count; i++)
         {
-            journal = new List<JournalEntry>(save.journal),
-            songs = save.songs.Select(id => Array.Find(songs, song => song.Id == id)).Where(song => song != null).ToList(),
-        };
+            Song song = Array.Find(songs, known => known.Id == save.songs[i]);
+            if (song != null) progress.Give(song, i < save.songsFrom.Count ? save.songsFrom[i] : Role.Default);
+        }
         heard.UnionWith(Conversation.KeysOf(save.devilHeard));
     }
 

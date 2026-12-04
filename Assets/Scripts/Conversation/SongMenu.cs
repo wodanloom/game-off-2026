@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -85,13 +86,21 @@ public class SongMenu : MonoBehaviour
         bool canSing = listeners.Count > 0;
         if (canSing) Sfx.Play(PlayerSounds.Get.openPerfMenu, transform.position);
         var journal = runner.progress.journal.ConvertAll(note => new SongMenuView.Entry { text = note.title, from = SpeechBubble.NameOf(note.from), icon = SpeechBubble.PortraitOf(note.from) });
-        var options = runner.progress.songs.ConvertAll(song => new SongMenuView.SongOption
+        var options = runner.progress.songs.Select((song, i) => new SongMenuView.SongOption
         {
             title = song.Title,
+            from = SpeechBubble.NameOf(runner.progress.GiverOf(i)),
+            icon = PortraitOf(runner.progress.GiverOf(i)),
             reason = canSing && IsInvalid(song) ? "invalidated" : canSing && AlreadySung(song) ? "already sung" : null,
             pickable = canSing,
-        });
+        }).ToList();
         view.Show(devilLine, journal, options, index => Choose(runner.progress.songs[index]), paused ? ResetProgress : null);
+    }
+
+    private UnityEngine.Sprite PortraitOf(Role role)
+    {
+        UnityEngine.Sprite portrait = SpeechBubble.PortraitOf(role);
+        return portrait == null && role == Role.Devil ? runner.BubblePrefab.ArtOf(BubbleType.Devil).pattern : portrait;
     }
 
     // the pause menu's Reset Progress: forgets everything taken, heard and kept, then starts over from the start screen,

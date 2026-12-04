@@ -10,6 +10,7 @@ public class PlayerProgress
 {
     public List<JournalEntry> journal = new();
     public List<Song> songs = new();
+    public List<Role> songsFrom = new();
 
     // What a bubble is known by: its journal title, its song's id, or a CanReply line's text.
     public static string KeyOf(ConversationLine line) => line.type switch
@@ -28,8 +29,17 @@ public class PlayerProgress
     {
         if (Has(line)) return;
         if (line.type == BubbleType.Journal) journal.Add(new JournalEntry { title = KeyOf(line), from = line.speaker });
-        else if (line.song != null) songs.Add(line.song);
+        else if (line.song != null) Give(line.song, line.speaker);
     }
+
+    public void Give(Song song, Role from)
+    {
+        while (songsFrom.Count < songs.Count) songsFrom.Add(Role.Default);
+        songs.Add(song);
+        songsFrom.Add(from);
+    }
+
+    public Role GiverOf(int song) => song < songsFrom.Count ? songsFrom[song] : Role.Default;
 }
 
 [Serializable]

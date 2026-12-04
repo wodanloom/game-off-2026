@@ -22,7 +22,7 @@ public class Intro : MonoBehaviour
         if (!SaveGame.Continues) yield return Play(); // a loaded save goes straight back to the game
         CharacterTime.SetState(TimeState.Running);
         GameMix.SetTheme(null);
-        ScreenFade.To(0f, fadeSeconds);
+        ScreenFade.To(0f, fadeSeconds, saving: true);
         Destroy(gameObject);
     }
 

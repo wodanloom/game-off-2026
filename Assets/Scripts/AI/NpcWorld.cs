@@ -49,6 +49,8 @@ public class NpcWorld : MonoBehaviour
     private bool m_ResetRequested;
     private bool m_ResetFading; // the screen is going black for the requested reset
     private bool m_ForgetsDevil, m_ForgetsJournal; // the requested reset's
+    private string m_Chapter, m_ChapterName;       // the requested reset's
+    private readonly HashSet<string> m_ChaptersShown = new();
     private bool m_ForgotDevil; // the last reset's
     private int m_Epoch;        // the Rewind.Epoch it last saw
     private Vector3 MainCharacterInitialPos = Vector3.zero;
@@ -127,22 +129,32 @@ public class NpcWorld : MonoBehaviour
     }
 
 
-    public void RequestReset(bool forgetsDevil = false, bool forgetsJournal = false)
+    public void RequestReset(bool forgetsDevil = false, bool forgetsJournal = false, string chapter = null, string chapterName = null)
     {
         m_ResetRequested = true;
+        if (!string.IsNullOrEmpty(chapter)) (m_Chapter, m_ChapterName) = (chapter, chapterName);
         m_ForgetsDevil |= forgetsDevil; // two in one frame: the harder one wins
         m_ForgetsJournal |= forgetsJournal;
     }
 
     public bool ResetPending => m_ResetRequested;
 
+    [ContextMenu("Test Chapter Reset")]
+    void TestChapterReset()
+    {
+        m_ChaptersShown.Remove("Chapter 1");
+        RequestReset(chapter: "Chapter 1", chapterName: "Clergy Blues");
+    }
+
     // keep across cycles roles too, since a reset that forgot the devil's progress
     public bool Resets(Role role) => m_ForgotDevil || !KeepAcrossCycles.Contains(role);
 
-    public void ResetCycle(bool forgetsDevil = false, bool forgetsJournal = false)
+    public void ResetCycle(bool forgetsDevil = false, bool forgetsJournal = false, string chapter = null, string chapterName = null)
     {
         m_CycleNumber++;
         m_ForgotDevil = forgetsDevil;
+        if (forgetsDevil) m_ChaptersShown.Clear();
+        if (!string.IsNullOrEmpty(chapter) && m_ChaptersShown.Add(chapter)) ScreenFade.ShowChapter(chapter, chapterName);
 
         m_Rules.RemoveAll(r => Resets(r.owner));
       
@@ -429,13 +441,15 @@ public class NpcWorld : MonoBehaviour
             {
                 m_ResetFading = true;
                 CharacterTime.SetState(TimeState.Frozen);
-                ScreenFade.To(1f, ResetFadeSeconds);
+                ScreenFade.To(1f, ResetFadeSeconds, saving: true);
             }
             if (m_ResetFading && ScreenFade.Alpha < 1f) return;
 
             bool devil = m_ForgetsDevil, journal = m_ForgetsJournal;
+            string chapter = m_Chapter, chapterName = m_ChapterName;
             m_ResetRequested = m_ForgetsDevil = m_ForgetsJournal = false;
-            ResetCycle(devil, journal);
+            m_Chapter = m_ChapterName = null;
+            ResetCycle(devil, journal, chapter, chapterName);
             if (!m_ResetFading) return;
             m_ResetFading = false;
             CharacterTime.SetState(TimeState.Running);
@@ -829,7 +843,7 @@ public class NpcWorld : MonoBehaviour
         if (effect.resetsCycle)
         {
             Trace($"{owner} asks for a cycle reset" + (effect.forgetsDevil ? ", forgetting the devil" : "") + (effect.forgetsJournal ? ", forgetting the journal" : ""));
-            RequestReset(effect.forgetsDevil, effect.forgetsJournal);
+            RequestReset(effect.forgetsDevil, effect.forgetsJournal, effect.chapter, effect.chapterName);
             return;
         }
         Role who = effect.who == Role.Default ? owner : effect.who;

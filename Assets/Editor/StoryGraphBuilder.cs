@@ -535,6 +535,15 @@ internal static partial class StoryGraphBuilder
     // for test starts: every song in the script, by id
     internal static string[] SongIds() => JsonUtility.FromJson<Data>(File.ReadAllText(k_Data)).songs.Select(song => song.id).ToArray();
 
+    // for test starts: who gives the song last in the script
+    internal static Role SongGiver(string id)
+    {
+        Data data = JsonUtility.FromJson<Data>(File.ReadAllText(k_Data));
+        string title = data.songs.Find(song => song.id == id)?.title;
+        Line line = data.lines.FindLast(given => given.bubble == "Song" && (given.reward ?? "").Replace("Gets:", "").Trim() == title);
+        return line != null ? SpeakerOf(line) : Role.Default;
+    }
+
     // for test starts: the journal a normal game would hold by this chapter, the journal bubbles of the chapters before
     // it (by id), titled as their bubbles store them so they show as taken
     internal static List<JournalEntry> JournalBefore(int chapter)
