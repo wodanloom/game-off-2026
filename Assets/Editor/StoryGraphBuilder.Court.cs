@@ -492,7 +492,7 @@ internal static partial class StoryGraphBuilder
     {
         Entry(Inquisitor, P1, P4, "I_Statue", Statue, null, Heedful(Inquisitor, P1, P4, Statue, "CK03",
             Hush("CK03-H1", "CK03-H2"), If(InChapter(3)), false, new[] { "CK03-Q1", "CK03-Q2", "CK03-Q3", "CK03-Q4" },
-            new[] { Set(Devil, PlotKnown) }, "CK03-Z1").Append(Starts(EmotionalState.Sad)).ToArray());
+            new[] { Set(Devil, PlotKnown) }, "CK03-Z1").Append(Starts(EmotionalState.Neutral)).ToArray());
 
         // At the King's door during the dance. After a while the Knight answers it, unless he is out dancing.
         Spec Muttering(string last) => Auto(Role.Default, TimerLines(40f, new[] { "CK05-H1" }, new[] { Get(last).text }), 1);

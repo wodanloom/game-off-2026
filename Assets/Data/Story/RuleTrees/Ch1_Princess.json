@@ -1,0 +1,127 @@
+{
+  "ruletree": "Ch1_Princess",
+  "onChapters": [1, 2, 3],
+  "rules": [
+    {
+      "who": "Princess",
+      "hours": { "from": 19, "to": 21 },
+      "branches": [
+        {
+          "if": [
+            {
+              "who": "Commander",
+              "fact": "Distracted",
+              "is": true,
+              "note": "set when Forgiveness+ lands on him in the Duchess's talks, as he leaves for the Priest"
+            }
+          ],
+          "entry": "Prn_TakesSeat",
+          "delay": 4,
+          "before": [
+            { "speaker": "Princess", "text": "...", "seconds": 2 },
+            { "pause": 1 },
+            { "speaker": "Princess", "text": "Getting bored..." }
+          ],
+          "to": "beside NorthTableLeft",
+          "walking": [
+            { "speaker": "Princess", "text": "Mine now.", "seconds": 3 }
+          ],
+          "talk": {
+            "id": "PD01",
+            "hush": {
+              "mode": "Default",
+              "starts": "OnArrival",
+              "loops": -1,
+              "onScreen": false,
+              "lines": [
+                { "speaker": "Princess", "text": "...so, Duchess..." },
+                { "pause": 1.2 },
+                { "speaker": "Princess", "text": "Duchess tell me about that handsome <wiggle>squire</wiggle>", "seconds": 3 }
+              ]
+            },
+            "lines": [
+              { "speaker": "Princess", "text": "Is this seat warm from him or the fire?" },
+              { "speaker": "Duchess", "text": "<wiggle>Both</wiggle>, darling. Sit.", "seconds": 3 },
+              { "speaker": "Princess", "text": "Uhhg..." },
+              { "speaker": "Princess", "text": "I'd rather not, he gives me the <swing>creeps</swing>" },
+              { "speaker": "Duchess", "text": "Haha" }
+            ]
+          }
+        },
+        {
+          "if": [
+            { "who": "Knight", "fact": "Confession", "atLeast": 1, "note": "their flirt (T02) is over, heard or not" },
+            { "who": "King", "fact": "AudienceStep", "atLeast": 2, "note": "so the Knight has gone to ask the Father" }
+          ],
+          "entry": "Prn_Column",
+          "delay": 3,
+          "route": [
+            {
+              "to": "Carpet_Front_Middle_Left",
+              "walking": [
+                { "speaker": "Princess", "text": "Pardon. Princess coming through." }
+              ]
+            },
+            { "to": "Column_North_West_Right" }
+          ],
+          "talk": {
+            "id": "PI01",
+            "hush": [
+              { "speaker": "Princess", "text": "...mmm they seem intresting..." }
+            ],
+            "lines": [
+              { "speaker": "Princess", "text": "Sooo Monsieur, what do you do here." },
+              { "speaker": "Inquisitor", "text": "...Mhmm" },
+              { "speaker": "Inquisitor", "text": "You know inquisitor things..." },
+              { "speaker": "Princess", "text": "Uhh, like what? do tell" },
+              { "speaker": "Inquisitor", "text": "Chopping..." },
+              { "speaker": "Inquisitor", "text": "things" },
+              { "speaker": "Princess", "text": "What things?? is that why you wear such a tight outfit" },
+              { "speaker": "Princess", "text": "It doesn't look bad, not a tiny bit." },
+              { "speaker": "Princess", "text": "But in such prosperous kingdom, wouldn't the bestow you with something more..." },
+              { "speaker": "Princess", "text": "<wiggle>Glamorous</wiggle>" },
+              { "speaker": "Inquisitor", "text": "HA!" },
+              { "speaker": "Inquisitor", "text": "This kingdom can't even feed their nobles.", "song": "Story_NoMoney" },
+              { "speaker": "Inquisitor", "text": "You see anyone touching that turkey?" },
+              { "speaker": "Inquisitor", "text": "It expired 5 days ago" },
+              { "speaker": "Princess", "text": "... Oh. How..." },
+              { "speaker": "Princess", "text": "Audacious of you sir" },
+              {
+                "speaker": "Princess",
+                "text": "Then I'll keep an eye on you.",
+                "journal": "The Princess is watching the Inquisitor",
+                "where": "By the north-west column, once the Knight has left her."
+              }
+            ],
+             "then": [
+              { "speaker": "Princess", "text": "<size=90%>...what a drag</size>" },
+              { "pause": 3.2 },
+              { "speaker": "Princess", "text": "<size=90%> I wish the dutches wasn't with</size>" },
+               { "speaker": "Princess", "text": "..." },
+               { "speaker": "Princess", "text": "<dangle size=90%>Him</dangle>" }
+            ],
+            "after": [
+              { "who": "Princess", "emotion": "Sad", "fact": "WatchesInquisitor", "activity": "None" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "entry": "I_Statue_Early",
+      "who": "Inquisitor",
+      "hours": { "from": 19, "to": 20 },
+      "to": "Statue",
+      "starts": { "emotion": "Neutral", "activity": "None" }
+    },
+    {
+      "entry": "D_KeepsSeat",
+      "who": "Duchess",
+      "hours": { "from": 19, "to": 21 },
+      "when": [
+        { "who": "Commander", "fact": "Distracted", "is": true }
+      ],
+      "to": "NorthTableLeft"
+    }
+  ]
+}

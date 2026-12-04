@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: King knows and approves
   m_EditorClassIdentifier: Assembly-CSharp::Song
   id: Story_KingKnows
-  InventoryTitle: King knows and approves
+  InventoryTitle: Sharing is Caring
   Lyrics: 'Your lies are silly
 
     Your blushes your tell

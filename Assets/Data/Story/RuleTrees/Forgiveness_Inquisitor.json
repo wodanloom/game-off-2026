@@ -1,0 +1,294 @@
+{
+  "ruletree": "Forgiveness_Inquisitor",
+  "onChapters": [2, 3],
+  "when": [
+    { "who": "Commander", "fact": "Distracted", "is": true, "note": "Forgiveness+ landed on him and he left for the Priest" }
+  ],
+  "rules": [
+    {
+      "entry": "I_CalledByKing",
+      "who": "Inquisitor",
+      "hours": { "from": 19, "to": 21 },
+      "when": [
+        { "who": "Princess", "fact": "Prn_TakesSeat_Go", "is": true, "note": "the Princess has left him for the Commander's seat" }
+      ],
+      "overrides": ["I_Statue"],
+      "delay": 1,
+      "before": [
+        { "speaker": "King", "text": "You! Inquisitor! Yes, you, by the statue." },
+        { "speaker": "Inquisitor", "text": "Y-your Majesty?" },
+        { "speaker": "King", "text": "Come stand by your King. I feel... sober. It's frightening." }
+      ],
+      "to": "Throne_Bottom_Stairs_Carpet_Edge_Left",
+      "walking": [
+        { "speaker": "Inquisitor", "text": "...c-coming, Sire..." }
+      ]
+    },
+    {
+      "entry": "T_PitchOK_Inquisitor",
+      "who": "Treasurer",
+      "hours": { "from": 20, "to": 21 },
+      "overrides": ["T_PitchOK", "T_PitchOK_Wait"],
+      "yields": ["T_Vents", "T_Vents_Wait", "T_Complain", "T_Complain_Wait"],
+      "to": "BelowStairs",
+      "sets": [
+        { "who": "Default", "emotion": "Happy", "note": "as the builder's Feels(Happy): the Treasurer herself" }
+      ],
+      "talk": {
+        "id": "CB08B",
+        "gate": ["from chapter 1"],
+        "hush": [
+          { "speaker": "Treasurer", "text": "...the button..." }
+        ],
+        "lines": [
+          { "speaker": "King", "text": "Hold up. Say that again. Slower. The part with the button." },
+          { "speaker": "Treasurer", "text": "Forty-one crowns, Sire, and no plan but mine." },
+          { "speaker": "Treasurer", "text": "The kingdom has no money.", "song": "Story_NoMoney" },
+          { "speaker": "King", "text": "Gracious Goodness. How long has this been going on?" },
+          { "speaker": "King", "text": "...The baker pays so his betters needn't. And I let it be." },
+          { "speaker": "Chancellor", "text": "It's always been that way, Your Majesty. That's the trouble." },
+          { "speaker": "King", "text": "Then it goes in my speech. Let the council clutch their pearls." },
+          { "speaker": "Inquisitor", "text": "Bahh <shake size=75%>monarchs</shake> <size=85%>and their fake promises</size>" },
+          { "speaker": "King", "text": "Excuse me? did you say anything sir..." },
+          { "speaker": "Inquisitor", "text": "Just that uhmm... the council will never allow it. And people can't afford..." },
+          { "speaker": "King", "text": "You don't have to worry the king is tha king for a reason." },
+          { "speaker": "Inquisitor", "text": "... riiight <size=75%>he's never lived in reality</size>", "song": "Story_NeverLived" },
+          { "speaker": "Chancellor", "text": "A sober King listens", "journal": true, "where": "Around eight, before the throne, with nary a drop in him." }
+        ],
+        "then": [
+          { "speaker": "Treasurer", "text": "...he actually listened..." }
+        ]
+      }
+    },
+    {
+      "entry": "I_Excuses",
+      "who": "Inquisitor",
+      "hours": { "from": 20, "to": 21 },
+      "when": [
+        { "who": "Princess", "fact": "Prn_TakesSeat_Go", "is": true, "note": "the King called him over" },
+        { "who": "Treasurer", "fact": "Heard_CB08B", "is": true, "note": "the pitch has been heard" }
+      ],
+      "overrides": ["I_Statue"],
+      "before": [
+        { "speaker": "Inquisitor", "text": "Excuse me, your majesty" },
+        { "speaker": "Inquisitor", "text": "I have something to attend to" },
+        { "speaker": "King", "text": "Go ahead young lad" }
+      ],
+      "to": "Behind_NorthWest_Column",
+      "walking": [
+        { "pause": 2 },
+        { "speaker": "King", "text": "I thought he was younger..." },
+        { "speaker": "King", "text": "and less... formidable" }
+      ]
+    },
+    {
+      "entry": "I_DoorOpen_Ch2",
+      "who": "Inquisitor",
+      "hours": { "from": 22, "to": 23 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true },
+        { "who": "King", "fact": "KingInRoom", "is": true, "note": "as the builder's I_DoorOpen: after the King is in his room" },
+        { "who": "Inquisitor", "fact": "InquisitorWentIn", "is": false, "note": "set by K_DoorTimer, then the builder's I_GoIn takes him in" }
+      ],
+      "overrides": ["I_DoorOpen", "I_Door"],
+      "wait": 2,
+      "to": "SouthDoor",
+      "sets": [
+        { "who": "Default", "emotion": "Angry" }
+      ],
+      "body": [
+        {
+          "if": ["ready Inquisitor"],
+          "do": [
+            {
+              "sets": [
+                { "who": "Inquisitor", "fact": "WaitsAtDoor", "note": "once he's at the door, starts K_DoorTimer" }
+              ]
+            }
+          ]
+        },
+        {
+          "timer": 10,
+          "fragments": [
+            { "speaker": "Inquisitor", "text": "...walk away, fool..." }
+          ],
+          "closing": [
+            { "speaker": "Inquisitor", "text": "Dance on. The b-bread line doesn't. As you... as you were." }
+          ]
+        },
+        {
+          "talk": {
+            "id": "CK05",
+            "gate": ["from chapter 2"],
+            "lines": [
+              { "speaker": "Inquisitor", "text": "W-who's there? A jester. You're l-looking right at me." },
+              { "speaker": "Inquisitor", "text": "Go dance, fool. Nothing in here is a joke. Or a song." },
+              { "speaker": "Inquisitor", "text": "He talks about bread, then drinks it away. Nothing ever shifts." },
+              { "speaker": "Inquisitor", "text": "I've jailed a hundred hungry people for a crown that never moves. Somebody has to..." },
+              { "speaker": "Inquisitor", "text": "Give me one reason he's worth saving." }
+            ],
+            "songs": [
+              {
+                "song": "Story_OnYourSide",
+                "sets": [
+                  { "who": "Inquisitor", "emotion": "Neutral" }
+                ]
+              },
+              {
+                "song": "Story_Forgiveness",
+                "herring": true,
+                "replies": [
+                  { "speaker": "Inquisitor", "text": "Forgiveness for a fee? That's the whole p-problem!" }
+                ]
+              },
+              {
+                "song": "Story_NoMoney",
+                "herring": true,
+                "replies": [
+                  { "speaker": "Inquisitor", "text": "Precisely! That's why he has to go." }
+                ]
+              },
+              {
+                "song": "Story_KingKnows",
+                "herring": true,
+                "replies": [
+                  { "speaker": "Inquisitor", "text": "Knows what? Forget it. I don't want to know." }
+                ]
+              }
+            ],
+            "after": [
+              { "who": "Inquisitor", "fact": "Heard_CK05" }
+            ]
+          }
+        },
+        {
+          "if": [
+            { "who": "Inquisitor", "fact": "Heard_CK05", "is": true }
+          ],
+          "do": [
+            {
+              "auto": {
+                "mode": "Reply",
+                "starts": "Whenever",
+                "lines": [
+                  { "speaker": "Inquisitor", "text": "...go dance, fool..." }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "K_DoorTimer",
+      "who": "King",
+      "hours": { "from": 22, "to": 23 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "fact": "WaitsAtDoor", "is": true },
+        { "who": "Inquisitor", "fact": "KingKilled", "is": false, "note": "then the builder's K_Killed; swayed, he stays hidden in his room till eleven" }
+      ],
+      "overrides": ["K_P4"],
+      "to": "AtKingsDoor",
+      "hideAt": "BehindKingsDoor",
+      "visible": false,
+      "body": [
+        {
+          "timer": 10,
+          "sets": [
+            { "who": "Inquisitor", "fact": "InquisitorWentIn", "note": "10 seconds after he got to the door" }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "I_Leaves_Ch2",
+      "note": "the King killed: once the Queen is in the King's room, the Inquisitor stops dancing and slips out by the entrance, gone till the end of the day",
+      "who": "Inquisitor",
+      "hours": { "from": 22, "to": 24 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Inquisitor", "fact": "KingKilled", "is": true },
+        { "who": "Queen", "fact": "InKingsRoom", "is": true, "note": "set by Q_FindsKing_Ch2 once the Queen is in the King's room" },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true }
+      ],
+      "overrides": ["I_JoinsDance_1", "I_JoinsDance_2", "I_JoinsDance_3", "I_JoinsDance_4", "I_Door", "I_Lurk", "I_DoorOpen", "I_GoIn", "Inq_SpeechD", "Inq_SpeechX"],
+      "sets": [
+        { "who": "Default", "activity": "None" }
+      ],
+      "to": "Entrance_Door_Tight",
+      "hideAt": "Entrance_Door_Tight"
+    },
+    {
+      "entry": "I_Door_Ch2",
+      "copies": "I_Door",
+      "edited": true,
+      "note": "the builder's I_Door, edited: he sets off for the King's door 9 seconds after ten instead of 5, so the King and the Knight are in first",
+      "who": "Inquisitor",
+      "hours": { "from": 22, "to": 23 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": false, "note": "no confession: else the murder at the door (I_DoorOpen_Ch2)" }
+      ],
+      "wait": 9,
+      "to": "SouthDoor",
+      "body": [
+        {
+          "if": [
+            { "who": "Queen", "fact": "Confessing", "is": false }
+          ],
+          "do": [
+            {
+              "note": "autosays: he mutters at the door, then says sorry for the wrong door",
+              "timer": 40,
+              "fragments": [
+                { "speaker": "Inquisitor", "text": "...walk away, fool..." }
+              ],
+              "closing": [
+                { "speaker": "Inquisitor", "text": "A-apologies. Wrong door, heh. As you were." }
+              ]
+            }
+          ]
+        },
+        {
+          "if": [
+            { "who": "Queen", "fact": "Confessing", "is": true }
+          ],
+          "do": [
+            {
+              "timer": 40,
+              "fragments": [
+                { "speaker": "Inquisitor", "text": "...walk away, fool..." }
+              ],
+              "closing": [
+                { "speaker": "Inquisitor", "text": "Dance on. The b-bread line doesn't. As you... as you were." }
+              ]
+            }
+          ]
+        },
+        {
+          "if": [
+            { "who": "Queen", "fact": "Confessing", "is": false },
+            "ready Inquisitor"
+          ],
+          "do": [
+            {
+              "note": "autosays: the Knight answers the knock from inside, 35 seconds in",
+              "auto": {
+                "mode": "Reply",
+                "starts": "Whenever",
+                "lines": [
+                  { "pause": 35 },
+                  { "speaker": "Knight", "text": "Who's there? We're nap– I mean, I am napping!" }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

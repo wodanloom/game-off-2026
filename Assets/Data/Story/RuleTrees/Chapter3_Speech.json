@@ -1,0 +1,362 @@
+{
+  "ruletree": "Chapter3_Speech",
+  "note": "Chapters 2 and on, the King not killed: copies of the builder's speech-hour entries for the good ending. Still from the builder, as rules a tree can't copy yet: Moods (everyone Happy, the King Sober, activity None at eleven), the Queen's SP01-1 call, and the Devil's CALL3 (come to the throne), RC3 (what you missed) and CK06 (chapter won) moments.",
+  "onChapters": [2, 3],
+  "rules": [
+    {
+      "entry": "K_S3_Ch3",
+      "who": "King",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's K_S3: the King not killed (the Inquisitor swayed with He's on your side), the last speech at the top of the stairs",
+      "overrides": ["K_S3", "K_S1"],
+      "to": "StairsTop",
+      "body": [
+        {
+          "scripted": "CommunistKingMix",
+          "note": "scripted event: the pause lowpass held from eleven, as he comes out, until he is at the stairs; time freezing leaves it alone meanwhile"
+        },
+        {
+          "if": ["ready Default"],
+          "do": [
+            {
+              "scripted": "ReleaseSnapshot",
+              "note": "scripted event: once he is at the top of the stairs, the lowpass lets go and time freezing holds the pause snapshot again"
+            },
+            {
+              "scripted": "CommunistKingMusic",
+              "note": "scripted event: at the same moment, the music turns to Communist King (Communist King Reverse while rewinding); back to the main theme next day or on a rewind to before it"
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: the speech, a conversation that starts by itself 2 seconds after he gets there; time stands still while it plays, so it never runs out. Heard, King.SpeechGood is set, which opens the crowd's talks and the Devil's CK06 ending",
+        "id": "SL04",
+        "autoStarts": true,
+        "waitEntry": false,
+        "wait": 2,
+        "lines": [
+          { "speaker": "King", "text": "Friends. I drank because nothing here could change. I was wrong. Watch." },
+          { "speaker": "King", "text": "By royal decree, tonight the bread tax ends. Who owns the oven pays, not who kneads." },
+          { "speaker": "King", "text": "The church's reserves become grain. No one is ever jailed for being hungry again." },
+          { "speaker": "King", "text": "Every child learns to read. Every healer sees you, and asks no coin." },
+          { "speaker": "King", "text": "And once a year, you all vote on whether I keep this hat." },
+          { "speaker": "King", "text": "From that throne you all looked small. Tonight I stand with you, and we shift." },
+          { "speaker": "King", "text": "I love you all. Even you. I'll be here, awake, to see it through." }
+        ],
+        "after": [
+          { "who": "King", "fact": "SpeechGood" }
+        ]
+      }
+    },
+    {
+      "entry": "Q_S3_Ch3",
+      "who": "Queen",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Q_S3: by the King for the speech, nothing to say or listen to",
+      "overrides": ["Q_S3", "Q_CutIn", "Q_CutInNow"],
+      "to": "ByKing"
+    },
+    {
+      "entry": "Kn_S3_Ch3",
+      "who": "Knight",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Kn_S3: beside the King for the speech, nothing to say or listen to",
+      "overrides": ["Kn_S3", "Kn_Speech", "Kn_Speech_Wait"],
+      "to": "beside ByKing"
+    },
+    {
+      "entry": "Prn_SpeechG_Ch3",
+      "who": "Princess",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Prn_SpeechG: in the crowd below the throne for the good speech; once it's been heard, mutters and a talk",
+      "overrides": ["Prn_SpeechG", "Prn_SpeechD"],
+      "to": "Story_Crowd_1",
+      "body": [
+        {
+          "if": [
+            { "who": "King", "fact": "SpeechGood", "is": true }
+          ],
+          "do": [
+            {
+              "note": "autosays: muttered round and round once the speech has been heard",
+              "hush": [
+                { "speaker": "Princess", "text": "...c'est magnifique..." }
+              ]
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: their whole say with Q, open once the speech has been heard",
+        "id": "SPG-Prn",
+        "waitEntry": false,
+        "gate": [
+          "from chapter 1",
+          { "who": "King", "fact": "SpeechGood", "is": true }
+        ],
+        "lines": [
+          { "speaker": "Princess", "text": "He gave his blessing and kept his dignity. Magnifique." },
+          { "speaker": "Princess", "text": "I should like a kingdom like this." }
+        ]
+      }
+    },
+    {
+      "entry": "Du_SpeechG_Ch3",
+      "who": "Duchess",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Du_SpeechG: in the crowd below the throne for the good speech; once it's been heard, mutters and a talk",
+      "overrides": ["Du_SpeechG", "Du_SpeechD"],
+      "to": "Story_Crowd_2",
+      "body": [
+        {
+          "if": [
+            { "who": "King", "fact": "SpeechGood", "is": true }
+          ],
+          "do": [
+            {
+              "note": "autosays: muttered round and round once the speech has been heard",
+              "hush": [
+                { "speaker": "Duchess", "text": "...hearts everywhere..." }
+              ]
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: their whole say with Q, open once the speech has been heard",
+        "id": "SPG-Du",
+        "waitEntry": false,
+        "gate": [
+          "from chapter 1",
+          { "who": "King", "fact": "SpeechGood", "is": true }
+        ],
+        "lines": [
+          { "speaker": "Duchess", "text": "A vote! I do love a boat. And everybody's in love, too!" },
+          { "speaker": "Duchess", "text": "Well. That darling young woman from a faraway land... The Princess is still single." }
+        ]
+      }
+    },
+    {
+      "entry": "Co_SpeechG_Ch3",
+      "who": "Commander",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Co_SpeechG: in the crowd below the throne for the good speech; once it's been heard, mutters and a talk",
+      "overrides": ["Co_SpeechG", "Co_SpeechD"],
+      "to": "Story_Crowd_3",
+      "body": [
+        {
+          "if": [
+            { "who": "King", "fact": "SpeechGood", "is": true }
+          ],
+          "do": [
+            {
+              "note": "autosays: muttered round and round once the speech has been heard",
+              "hush": [
+                { "speaker": "Commander", "text": "...cupbearer, retired..." }
+              ]
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: their whole say with Q, open once the speech has been heard",
+        "id": "SPG-Co",
+        "waitEntry": false,
+        "gate": [
+          "from chapter 1",
+          { "who": "King", "fact": "SpeechGood", "is": true }
+        ],
+        "lines": [
+          { "speaker": "Commander", "text": "Elections? Bro. I'm running. Platform: banners." },
+          { "speaker": "Commander", "text": "No more wine runs, baby. Premium retirement." }
+        ]
+      }
+    },
+    {
+      "entry": "Pri_SpeechG_Ch3",
+      "who": "Priest",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Pri_SpeechG: in the crowd below the throne for the good speech; once it's been heard, mutters and a talk",
+      "overrides": ["Pri_SpeechG", "Pri_SpeechD"],
+      "to": "Story_Crowd_4",
+      "body": [
+        {
+          "if": [
+            { "who": "King", "fact": "SpeechGood", "is": true }
+          ],
+          "do": [
+            {
+              "note": "autosays: muttered round and round once the speech has been heard",
+              "hush": [
+                { "speaker": "Priest", "text": "...they all stood..." }
+              ]
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: their whole say with Q, open once the speech has been heard",
+        "id": "SPG-Pri",
+        "waitEntry": false,
+        "gate": [
+          "from chapter 1",
+          { "who": "King", "fact": "SpeechGood", "is": true }
+        ],
+        "lines": [
+          { "speaker": "Priest", "text": "Our reserves, as grain? ...Well. The fed can stand longer." },
+          { "speaker": "Priest", "text": "Standing room only. Blessed." }
+        ]
+      }
+    },
+    {
+      "entry": "Ch_SpeechG_Ch3",
+      "who": "Chancellor",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Ch_SpeechG: in the crowd below the throne for the good speech; once it's been heard, mutters and a talk",
+      "overrides": ["Ch_SpeechG", "Ch_SpeechD"],
+      "to": "Story_Crowd_5",
+      "body": [
+        {
+          "if": [
+            { "who": "King", "fact": "SpeechGood", "is": true }
+          ],
+          "do": [
+            {
+              "note": "autosays: muttered round and round once the speech has been heard",
+              "hush": [
+                { "speaker": "Chancellor", "text": "...we did it..." }
+              ]
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: their whole say with Q, open once the speech has been heard",
+        "id": "SPG-Ch",
+        "waitEntry": false,
+        "gate": [
+          "from chapter 1",
+          { "who": "King", "fact": "SpeechGood", "is": true }
+        ],
+        "lines": [
+          { "speaker": "Chancellor", "text": "By royal decree, my love. Section two and all." },
+          { "speaker": "Chancellor", "text": "I've never seen her smile at a king." }
+        ]
+      }
+    },
+    {
+      "entry": "Tr_SpeechG_Ch3",
+      "who": "Treasurer",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Tr_SpeechG: in the crowd below the throne for the good speech; once it's been heard, mutters and a talk",
+      "overrides": ["Tr_SpeechG", "Tr_SpeechD"],
+      "to": "Story_Crowd_6",
+      "body": [
+        {
+          "if": [
+            { "who": "King", "fact": "SpeechGood", "is": true }
+          ],
+          "do": [
+            {
+              "note": "autosays: muttered round and round once the speech has been heard",
+              "hush": [
+                { "speaker": "Treasurer", "text": "...tonight, not someday..." }
+              ]
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: their whole say with Q, open once the speech has been heard",
+        "id": "SPG-Tr",
+        "waitEntry": false,
+        "gate": [
+          "from chapter 1",
+          { "who": "King", "fact": "SpeechGood", "is": true }
+        ],
+        "lines": [
+          { "speaker": "Treasurer", "text": "The reform begins tonight. I need a new ledger." },
+          { "speaker": "Treasurer", "text": "The baker keeps his bread." }
+        ]
+      }
+    },
+    {
+      "entry": "Inq_SpeechG_Ch3",
+      "who": "Inquisitor",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" }
+      ],
+      "note": "the builder's Inq_SpeechG: in the crowd below the throne for the good speech; once it's been heard, mutters and a talk",
+      "overrides": ["Inq_SpeechG", "Inq_SpeechD"],
+      "to": "Story_Crowd_7",
+      "body": [
+        {
+          "if": [
+            { "who": "King", "fact": "SpeechGood", "is": true }
+          ],
+          "do": [
+            {
+              "note": "autosays: muttered round and round once the speech has been heard",
+              "hush": [
+                { "speaker": "Inquisitor", "text": "...he m-meant it..." }
+              ]
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: their whole say with Q, open once the speech has been heard",
+        "id": "SPG-Inq",
+        "waitEntry": false,
+        "gate": [
+          "from chapter 1",
+          { "who": "King", "fact": "SpeechGood", "is": true }
+        ],
+        "lines": [
+          { "speaker": "Inquisitor", "text": "He meant it. He really meant the b-baker." },
+          { "speaker": "Inquisitor", "text": "No more jailing the hungry. I might even s-sleep." },
+          { "speaker": "Inquisitor", "text": "Then I'll stand by him. Awake." }
+        ]
+      }
+    }
+  ]
+}

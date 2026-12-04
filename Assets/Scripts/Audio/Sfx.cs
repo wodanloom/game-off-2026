@@ -17,6 +17,14 @@ public static class Sfx
         if (Start(played, reversed: false)) Log.Add(played);
     }
 
+    // by its path, e.g. event:/SFX/Characters/Female/Queen No, as a Play Sound node gives it
+    public static void Play(string path, Vector3 at)
+    {
+        EventReference sound = RuntimeManager.PathToEventReference(path);
+        if (sound.IsNull) Debug.LogWarning($"[FMOD] No event {path}");
+        else Play(sound, at);
+    }
+
     public static void PlayAny(EventReference[] sounds, Vector3 at)
     {
         if (sounds != null && sounds.Length > 0) Play(sounds[Random.Range(0, sounds.Length)], at);

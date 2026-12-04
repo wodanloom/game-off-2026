@@ -161,6 +161,7 @@ public struct StateEffect
     public bool resetsCycle;
     public bool forgetsDevil, forgetsJournal; // a hard reset: both
     public ScriptedEvent scriptedEvent; // set: starts it instead of changing a state
+    public string sound;                // set: plays this FMOD event at the NPC instead of changing a state
 }
 
 public class Rule

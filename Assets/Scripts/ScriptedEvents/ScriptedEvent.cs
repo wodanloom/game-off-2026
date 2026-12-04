@@ -27,4 +27,5 @@ public class ScriptedEventRun
     public float elapsed;   // unscaled seconds since OnStart
     public float deltaTime; // unscaled seconds since the last OnUpdate
     public EventStatus status = EventStatus.Running;
+    public object state;    // what the event keeps for this run, e.g. a sound it holds
 }

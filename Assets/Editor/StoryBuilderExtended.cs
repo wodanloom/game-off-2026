@@ -120,6 +120,7 @@ internal static partial class StoryGraphBuilder
             else if (sequence.kind == "remind") Speak(from, to, sequence.id, ConversationRepeat.Looping, when, sequence.lines, sets);
             else Debug.LogError($"[Story] {k_Extension}: sequence {sequence.id} is a \"{sequence.kind}\", not a moment, a scene or a remind.");
         }
+        RuleTrees();
     }
 
     private static bool TryWhen(Sequence sequence, out Condition[] when)

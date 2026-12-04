@@ -1,0 +1,411 @@
+{
+  "ruletree": "Chapter2_Overrides",
+  "rules": [
+    {
+      "entry": "Q_FindsKing_Ch2",
+      "note": "the builder's Q_FindsKing, the King killed: she goes in to him after dancing on a little; new, she sets Queen.InKingsRoom half a second after she's behind his door, as the King's InRoom does",
+      "who": "Queen",
+      "hours": { "from": 22, "to": 23 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true },
+        { "who": "Inquisitor", "fact": "KingKilled", "is": true },
+        { "who": "Queen", "fact": "QueenGoesToKing", "is": true }
+      ],
+      "overrides": ["Q_FindsKing", "Q_Solo_1", "Q_Solo_2", "Q_Solo_3", "Q_Solo_4", "Q_Dance_1", "Q_Dance_2", "Q_Dance_3", "Q_Dance_4"],
+      "to": "AtKingsDoor",
+      "hideAt": "BehindKingsDoor",
+      "body": [
+        {
+          "note": "sets: once she is in the King's room, for the Inquisitor's I_Leaves_Ch2",
+          "autoOnly": [
+            { "pause": 0.5 }
+          ],
+          "id": "Q_FindsKing",
+          "sets": [
+            { "who": "Queen", "fact": "InKingsRoom" }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "Q_S2_Ch2",
+      "note": "the builder's Q_S2: the Queen's speech at eleven, the King killed. At eleven the scream and the lowpass, she comes out 3 seconds after",
+      "who": "Queen",
+      "hours": { "from": 23, "to": 24 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true }
+      ],
+      "overrides": ["Q_S2", "Q_S2_Wait", "Q_CutIn", "Q_CutInNow"],
+      "overridesSaid": ["SP02-1"],
+      "wait": 3,
+      "to": "ByKing",
+      "walking": [
+        { "pause": 3 },
+        {
+          "speaker": "Queen",
+          "text": "Everyone, to the throne, should you be so kind.",
+          "note": "autosays: the builder's SP02-1 call, now 3 seconds after she comes out"
+        }
+      ],
+      "body": [
+        {
+          "if": [
+            { "who": "Queen", "fact": "Heard_SL02", "is": false }
+          ],
+          "do": [
+            {
+              "note": "autosays: her speech said aloud as she gets there, only until it has been heard",
+              "hush": {
+                "loops": 1,
+                "pace": "bubble",
+                "gap": 0,
+                "lines": [
+                  { "speaker": "Queen", "text": "Everyone, if you please. Please stay where you are." },
+                  { "speaker": "Queen", "text": "The King went to work on his speech. Alone." },
+                  { "speaker": "Queen", "text": "He won't be giving it. He won't be doing anything, ever again." }
+                ]
+              }
+            }
+          ]
+        },
+        { "sound": "SFX/Characters/Female/Queen No", "note": "sound: at eleven sharp, while she is still in the room" },
+        {
+          "scripted": "QueenScreamMix",
+          "note": "scripted event: the pause menu's lowpass held from the scream until the King Death music, through the Devil's call; time freezing leaves it alone meanwhile"
+        },
+        {
+          "if": ["ready Default"],
+          "do": [
+            {
+              "scripted": "KingDeathMusic",
+              "note": "scripted event: the music turns to King Death once she is by the King to tell the court; back to the main theme next day or on a rewind to before it"
+            },
+            {
+              "scripted": "ReleaseSnapshot",
+              "note": "scripted event: lets go of the scream's lowpass as the King Death music starts, and time freezing holds the pause snapshot again"
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: her speech, starting by itself once she is there and the jester can see her; heard, Queen.Heard_SL02 stops the aloud version",
+        "id": "SL02",
+        "gate": ["from chapter 1"],
+        "autoStarts": true,
+        "lines": [
+          { "speaker": "Queen", "text": "Everyone, if you please. Please stay where you are." },
+          {
+            "speaker": "Queen",
+            "text": "The King went to work on his speech. Alone.",
+            "journal": "the King was alone",
+            "where": "He retired to his chambers, and the court went dancing."
+          },
+          { "speaker": "Queen", "text": "He won't be giving it. He won't be doing anything, ever again." },
+          { "speaker": "Knight", "text": "I should've been at his door. I'm always at his door." }
+        ],
+        "after": [
+          { "who": "Knight", "fact": "DeathAnnounced" },
+          { "who": "Queen", "fact": "Heard_SL02" }
+        ],
+        "onStart": [
+          {
+            "sound": "SFX/Characters/Female/Queen Darling",
+            "delay": 0,
+            "note": "sound: as the player starts her speech with Q; change the event and the seconds in"
+          }
+        ]
+      }
+    },
+    {
+      "entry": "Q_Confess_Ch2",
+      "who": "Queen",
+      "hours": { "from": 21, "to": 23 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessing", "is": true },
+        { "who": "Queen", "fact": "Confessed", "is": false }
+      ],
+      "overrides": ["Q_Confess", "Q_ConfessAloud", "Q_P3", "Q_P3_Wait", "Q_Hold", "Q_Hold_Wait", "Q_Solo_1", "Q_Solo_2", "Q_Solo_3", "Q_Solo_4"],
+      "to": "ByKing",
+      "body": [
+        {
+          "auto": {
+            "note": "autosays: said aloud as soon as King Knows lands and they set off, the Q talk still up; Q_ConfessLate confesses at 9:37pm whether they're done or not",
+            "mode": "Reply",
+            "starts": "Whenever",
+            "pace": "bubble",
+            "lines": [
+              { "speaker": "Queen", "text": "...come clean..." },
+              { "speaker": "Knight", "text": "...we're... us..." },
+              { "speaker": "Queen", "text": "...we must come clean..." },
+              { "speaker": "Knight", "text": "...we're the \"us\"." },
+              { "speaker": "King", "text": "Oh, praised be..." },
+              { "speaker": "Queen", "text": "We've been unfaithful." },
+              { "speaker": "Knight", "text": "...you know we love you." },
+              { "speaker": "King", "text": "...I left first. By the bottle." },
+              { "speaker": "King", "text": "You have my blessing." },
+              { "speaker": "King", "text": "...maybe I could join in..." },
+              { "speaker": "Queen", "text": "Hmmm, I mean–" },
+              { "speaker": "Knight", "text": "That'd be AWESOME!" },
+              { "speaker": "King", "text": "Now, I have a speech to get right. For once, I mean to say something." }
+            ]
+          }
+        }
+      ],
+      "talk": {
+        "id": "RA05",
+        "waitEntry": false,
+        "hush": [
+          { "speaker": "Queen", "text": "...come clean..." }
+        ],
+        "lines": [
+          { "speaker": "Queen", "text": "My love, we must come clean." },
+          { "speaker": "Knight", "text": "We're... us. Sire, we're the \"us\"." },
+          { "speaker": "King", "text": "Oh, praised be. I could not bear another word about taxes." },
+          { "speaker": "Queen", "text": "We've been unfaithful. And all we ever did was talk about you." },
+          { "speaker": "Knight", "text": "Whether you're eating. Sleeping. Whether you know we love you." },
+          { "speaker": "King", "text": "My dears, I know. I left first. Not by the door. By the bottle." },
+          { "speaker": "King", "text": "You have my blessing. My two favourite people." },
+          { "speaker": "King", "text": "And, who knows... maybe I could join in every now and then." },
+          { "speaker": "Queen", "text": "Hmmm, I mean–" },
+          { "speaker": "Knight", "text": "That'd be AWESOME!" },
+          { "speaker": "King", "text": "Now, I have a speech to get right. For once, I mean to say something." }
+        ],
+        "after": [
+          { "who": "King", "emotion": "Happy", "drunk": "Sober" },
+          { "who": "Queen", "emotion": "Happy" },
+          { "who": "Knight", "emotion": "Happy" },
+          { "who": "Queen", "fact": "ConfessHeard", "note": "new: listened to with Q, not said aloud; before Confessed, which ends the entry" },
+          { "who": "Queen", "fact": "Confessed" }
+        ]
+      }
+    },
+    {
+      "entry": "Kn_Confess_Ch2",
+      "who": "Knight",
+      "hours": { "from": 21, "to": 23 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessing", "is": true },
+        { "who": "Queen", "fact": "Confessed", "is": false }
+      ],
+      "overrides": ["Kn_Confess", "Kn_P3", "Kn_ToRoom", "Kn_Guard"],
+      "to": "beside ByKing",
+      "body": [
+        {
+          "hush": [
+            { "speaker": "Knight", "text": "...we're... us...", "note": "the builder's 13 second timer, looping, and no King.ConfessDue: nothing said aloud" }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "Kn_RestSober_Ch2",
+      "copies": "Kn_RestSober",
+      "edited": true,
+      "note": "the builder's Kn_RestSober, edited: the King's lines with the Knight's reaction to the bottle, then he rests and the Knight takes him to his room (Kn_ToRoom_Ch2)",
+      "who": "Knight",
+      "hours": { "from": 21, "to": 22 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Knight", "fact": "RestStep", "is": 1 },
+        { "who": "Commander", "fact": "Distracted", "is": true },
+        { "who": "Queen", "fact": "Confessing", "is": false }
+      ],
+      "to": "beside ByKing",
+      "body": [
+        {
+          "note": "autosays: said aloud in turn, each line as long as it takes to read; add lines here (the copy check will then say it differs from the builder)",
+          "scene": {
+            "id": "RA06",
+            "lines": [
+              { "speaker": "King", "text": "Making sense and sounding grand at once has worn me out." },
+              { "speaker": "King", "text": "I need to lie down before the speech..." },
+              { "speaker": "King", "text": "Will bring my bottle with me" },
+              { "speaker": "Knight", "text": "<size=85%>Oh lord...</size> <pend size=80%>not again</pend>" },
+              { "speaker": "King", "text": "I need it to cure the ails" }
+            ],
+            "sets": [
+              { "who": "King", "fact": "KingRests" },
+              { "who": "Knight", "fact": "RestStep", "value": 2 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "entry": "Kn_ToRoom_Ch2",
+      "copies": "Kn_ToRoom",
+      "edited": true,
+      "note": "the builder's Kn_ToRoom, edited: after RA06 (Forgiveness+ landed) he says his line where he stands, then follows the King to his room; on till eleven so ten's change of routines can't cut him off",
+      "who": "Knight",
+      "hours": { "from": 21, "to": 23 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Knight", "fact": "RestStep", "is": 2 },
+        { "who": "Commander", "fact": "Distracted", "is": true }
+      ],
+      "before": [
+        { "speaker": "Knight", "text": "I'll come with you Sir!" }
+      ],
+      "to": "AtKingsDoor",
+      "hideAt": "BehindKingsDoor"
+    },
+    {
+      "entry": "Q_ConfessLate",
+      "who": "Queen",
+      "hours": { "from": 21, "to": 22 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessing", "is": true },
+        { "who": "Queen", "fact": "Confessed", "is": false },
+        "from 9:37pm"
+      ],
+      "overrides": ["Q_Confess", "Q_ConfessAloud", "Q_P3", "Q_P3_Wait", "Q_Hold", "Q_Hold_Wait"],
+      "to": "ByKing",
+      "sets": [
+        { "who": "King", "emotion": "Happy", "drunk": "Sober", "note": "as finishing RA05 with Q, 23 seconds before ten if it wasn't" },
+        { "who": "Queen", "emotion": "Happy" },
+        { "who": "Knight", "emotion": "Happy" },
+        { "who": "Queen", "fact": "ConfessHeard" },
+        { "who": "Queen", "fact": "Confessed" }
+      ]
+    },
+    {
+      "entry": "Q_AfterConfession",
+      "who": "Queen",
+      "hours": { "from": 21, "to": 22 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Queen", "fact": "ConfessHeard", "is": true }
+      ],
+      "overrides": ["Q_After", "Q_P3", "Q_P3_Wait", "Q_Hold", "Q_Hold_Wait"],
+      "to": "Queen_After_Confession",
+      "walking": [
+        { "speaker": "King", "text": "Godspeed" },
+        { "speaker": "Knight", "text": "Woah that wasn't bad" },
+        { "speaker": "Queen", "text": "Such a wonderful man" }
+      ]
+    },
+    {
+      "entry": "Kn_AfterConfession",
+      "who": "Knight",
+      "hours": { "from": 21, "to": 22 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Queen", "fact": "ConfessHeard", "is": true }
+      ],
+      "overrides": ["Kn_After", "Kn_P3", "Kn_Rest", "Kn_RestSober", "Kn_ToRoom"],
+      "to": "Knight_After_Confession"
+    },
+    {
+      "entry": "K_Blessed_Ch2",
+      "who": "King",
+      "hours": { "from": 21, "to": 22 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Queen", "fact": "ConfessHeard", "is": true, "note": "to his room at ten, not 4 seconds after" }
+      ],
+      "overrides": ["K_Blessed", "K_Rest", "K_P3"],
+      "to": "StairsTop",
+      "body": [
+        {
+          "if": ["from 9:55pm"],
+          "do": [
+            {
+              "auto": {
+                "note": "autosays: the King, whether his talk is up or not, just before he goes to his room at ten",
+                "mode": "Reply",
+                "starts": "Whenever",
+                "lines": [
+                  { "speaker": "King", "text": "I need some time to work on my speech" }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "id": "KJ01",
+        "lines": [
+          { "speaker": "King", "text": "Hi jester" },
+          { "speaker": "King", "text": "Your performance last fall" },
+          { "speaker": "King", "text": "Tell me how did you have time to write such magnum opus" },
+          { "speaker": "King", "text": "..." },
+          { "speaker": "King", "text": "I see a quiet guy" },
+          { "speaker": "King", "text": "After these reforms more people will have time to do what they're passion divulges" }
+        ],
+        "songs": [
+          {
+            "song": "Story_NeverLived",
+            "sets": [
+              { "who": "King", "fact": "NeverLivedSung" }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "entry": "K_OnYourSide",
+      "who": "King",
+      "hours": { "from": 21, "to": 22 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Queen", "fact": "ConfessHeard", "is": true },
+        { "who": "King", "fact": "NeverLivedSung", "is": true }
+      ],
+      "overrides": ["K_Blessed", "K_Rest", "K_P3"],
+      "to": "StairsTop",
+      "body": [
+        {
+          "if": ["from 9:55pm"],
+          "do": [
+            {
+              "auto": {
+                "note": "autosays: the King, whether his talk is up or not, just before he goes to his room at ten",
+                "mode": "Reply",
+                "starts": "Whenever",
+                "lines": [
+                  { "speaker": "King", "text": "I need some time to work on my speech" }
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "id": "KJ02",
+        "autoStarts": true,
+        "lines": [
+          { "speaker": "King", "text": "Oh no" },
+          { "speaker": "King", "text": "I'm on your side", "song": "Story_OnYourSide" }
+        ]
+      }
+    },
+    {
+      "moment": "CALL2",
+      "note": "moment: the builder's Ending(\"2\") call, said once in the game to a jester 7m or more from the throne when the Queen comes out; now 4 seconds after eleven",
+      "hours": { "from": 23, "to": 24 },
+      "onChapters": [2, 3],
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true, "note": "the King dead: not when the Inquisitor was swayed" },
+        { "who": "Knight", "fact": "DeathAnnounced", "is": false },
+        "away ByKing 7"
+      ],
+      "overrides": ["CALL2"],
+      "wait": 4,
+      "lines": [
+        { "speaker": "Devil", "text": "Something's wrong. The Queen wants everyone at the throne. Go!" }
+      ]
+    }
+  ]
+}

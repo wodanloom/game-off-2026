@@ -29,6 +29,9 @@ public class Credits : MonoBehaviour
     private IEnumerator Rolling()
     {
         rolling = true;
+        // the main theme backwards under the credits; nothing rewinds here, so it's its own reverse too
+        PlayerSounds.Theme main = PlayerSounds.Get.mainTheme;
+        GameMix.SetTheme(new PlayerSounds.Theme { forward = main.reverse, reverse = main.reverse });
         CharacterTime.SetState(TimeState.Paused);
         ScreenFade.To(1f, blackSeconds);
         yield return new WaitForSecondsRealtime(blackSeconds);
@@ -45,6 +48,7 @@ public class Credits : MonoBehaviour
         if (string.IsNullOrEmpty(nextScene)) yield break;
         Time.timeScale = 1f;
         CharacterTime.SetState(TimeState.Running);
+        GameMix.SetTheme(null);
         SceneManager.LoadScene(nextScene);
     }
 }

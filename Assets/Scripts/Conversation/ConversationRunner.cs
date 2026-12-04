@@ -43,6 +43,10 @@ public class ConversationRunner : MonoBehaviour, IRewindable
     private bool took;                    // a song or journal bubble was taken in this step
     private ConversationLine? reply;      // the CanReply line the song menu is open for
     private bool lineShown;               // one line sound per frame, however many speakers show a line
+    private List<(string sound, float delay)> startSounds; // the conversation's, by delay, played as they come due
+    private int soundsPlayed;
+    private float startedAt;              // on Rewind.Now
+    private Transform soundsAt;           // its host
     private HashSet<Role> spoke = new(), lastSpoke = new(); // this frame's and the latest lines' speakers: a grunt each until someone else talks
     private readonly Dictionary<Transform, SpeechBubble> bubbles = new();
     private readonly Dictionary<SpeechBubble, float> bubbleShownAt = new(); // which line each bubble shows, by when it began
@@ -72,6 +76,7 @@ public class ConversationRunner : MonoBehaviour, IRewindable
         if (Listening)
         {
             bool rewinding = CharacterTime.World == TimeState.Rewinding;
+            if (!rewinding) PlayStartSounds();
             if (!rewinding) Tick();
             if (lineShown) Sfx.Play(PlayerSounds.Get.convNextLine, transform.position);
             lineShown = false;
@@ -166,7 +171,17 @@ public class ConversationRunner : MonoBehaviour, IRewindable
         next = 0;
         NextStep();
         Sfx.Play(PlayerSounds.Get.convStart, transform.position);
+        startSounds = new List<(string sound, float delay)>(conversation.startSounds);
+        startSounds.Sort((a, b) => a.delay.CompareTo(b.delay));
+        (soundsPlayed, startedAt, soundsAt) = (0, Rewind.Now, host.transform);
         return true;
+    }
+
+    // its Play Sound nodes on start, each once its delay has gone by on the history clock (stopped in the song menu)
+    private void PlayStartSounds()
+    {
+        for (; startSounds != null && soundsPlayed < startSounds.Count && Rewind.Now - startedAt >= startSounds[soundsPlayed].delay; soundsPlayed++)
+            Sfx.Play(startSounds[soundsPlayed].sound, soundsAt.position);
     }
 
     // Until it's heard, a conversation set to Auto Starts starts by itself once its NPC is ready to interact and on screen,

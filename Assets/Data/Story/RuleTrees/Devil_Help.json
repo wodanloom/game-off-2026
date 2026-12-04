@@ -1,0 +1,244 @@
+{
+  "ruletree": "Devil_Help",
+  "note": "The Devil's side, in any chapter from 2 on: counters he keeps from day to day (one set per cue: each set re-checks the cue's conditions), help lines, the good ending (CALL3, RC3, CK06) by what happened that day, and his chapter 3 lines keyed on the King having died on an earlier day (King.KingHadDied) instead of the chapter.",
+  "onChapters": [2, 3],
+  "rules": [
+    {
+      "cue": "Dev_KingDiedOnce",
+      "note": "the King's first death, at eleven: confessed and the Inquisitor never swayed, as the builder's K_Dead. The Devil keeps it from day to day",
+      "who": "Devil",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true },
+        { "who": "Devil", "fact": "KingDiedOnce", "is": false }
+      ],
+      "sets": [
+        { "who": "Devil", "fact": "KingDiedOnce" }
+      ]
+    },
+    {
+      "cue": "Dev_KingHadDied",
+      "note": "at the start of a day after the first death: King.KingHadDied, cleared every day, so the second death can only count on a later day than the first",
+      "who": "Devil",
+      "hours": { "from": 19, "to": 20 },
+      "when": [
+        { "who": "Devil", "fact": "KingDiedOnce", "is": true }
+      ],
+      "sets": [
+        { "who": "King", "fact": "KingHadDied" }
+      ]
+    },
+    {
+      "cue": "Dev_KingDiedTwice",
+      "note": "the King's second death, at eleven on a later day than the first",
+      "who": "Devil",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true },
+        { "who": "King", "fact": "KingHadDied", "is": true },
+        { "who": "Devil", "fact": "KingDiedTwice", "is": false }
+      ],
+      "sets": [
+        { "who": "Devil", "fact": "KingDiedTwice" }
+      ]
+    },
+    {
+      "moment": "DH01",
+      "note": "help line: said once in the game, at the start of the first day after the King has died on two days. Placeholder text, write your own",
+      "hours": { "from": 19, "to": 20 },
+      "when": [
+        { "who": "Devil", "fact": "KingDiedTwice", "is": true }
+      ],
+      "wait": 2,
+      "lines": [
+        { "speaker": "Devil", "text": "King died twice hint here" }
+      ]
+    },
+    {
+      "moment": "DS4",
+      "copies": "DS4",
+      "note": "the builder's DS4, the end of chapter 2: once the Queen has told the court the King is dead, as the day closes, the Devil sends the jester on to chapter 3",
+      "hours": { "from": 23, "to": 24 },
+      "onChapters": [2],
+      "when": [
+        { "who": "Knight", "fact": "DeathAnnounced", "is": true },
+        "closing"
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "There you have it. A man happy enough to be left alone. All thanks to you." },
+        { "speaker": "Devil", "text": "Did you think I was in this for hugs? Please. Dead king, grand upheaval!" },
+        {
+          "speaker": "Devil",
+          "text": "The King was alone when he died",
+          "journal": "the King was alone",
+          "where": "He retired to his chambers, and the court went dancing."
+        },
+        { "speaker": "Devil", "text": "...Except, look. Same throne, same council, new backside on the chair. That's no Shift." },
+        { "speaker": "Devil", "text": "A living king with ideas, though? THAT breaks everything. I'm not picky how it breaks." },
+        { "speaker": "Devil", "text": "So we bring him back. See that nervous gentleman by the statue?" }
+      ],
+      "sets": [
+        { "chapter": 3 },
+        { "restart": true }
+      ]
+    },
+    {
+      "moment": "CK06",
+      "copies": "CK06",
+      "note": "the builder's CK06, edited: the end of the game, the King's good speech heard, as the day closes; in any chapter from 2, not only chapter 3. Chapter 4, then the Win scripted event (credits)",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "King", "fact": "SpeechGood", "is": true },
+        "closing"
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "Bread for bakers! A VOTE on the crown! Nobody upstairs saw that coming." },
+        { "speaker": "Devil", "text": "That's your Determinance Shift: destiny jumping its rails. Pure, glorious chaos." },
+        { "speaker": "Devil", "text": "A kinder world. How dreadfully satisfying. I'm gonna be sick." },
+        { "speaker": "Devil", "text": "And if anyone upstairs asks: you never saw me." }
+      ],
+      "sets": [
+        { "chapter": 4 },
+        { "scripted": "Win" }
+      ],
+      "edited": true
+    },
+    {
+      "moment": "CALL3",
+      "overrides": ["CALL3"],
+      "note": "replaces the builder's chapter 3 CALL3: the Inquisitor swayed and the King alive, said once in the game to a jester 7m or more from the stairs as the King comes out to give his speech, in any chapter from 2",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" },
+        { "who": "King", "fact": "SpeechGood", "is": false },
+        "away StairsTop 7"
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "Now go to the king, see the fruits of your labor" },
+        { "speaker": "Devil", "text": "...do you own the fruits of your labor?" },
+        { "speaker": "Devil", "text": "Something to ponder" }
+      ]
+    },
+    {
+      "cue": "Dev_SawGoodSpeech",
+      "note": "the jester within 7m of the stairs while the good speech is due: King.SawGoodSpeech, so RC3 doesn't tell them what they saw (the builder's chapter 3 watcher, in any chapter from 2)",
+      "who": "Devil",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" },
+        { "who": "King", "fact": "SpeechGood", "is": false },
+        "near StairsTop 7"
+      ],
+      "sets": [
+        { "who": "King", "fact": "SawGoodSpeech" }
+      ]
+    },
+    {
+      "moment": "RC3",
+      "copies": "RC3",
+      "edited": true,
+      "note": "the builder's RC3, edited: what the jester missed of the good speech, in any chapter from 2",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "King", "fact": "SpeechGood", "is": true },
+        { "who": "King", "fact": "SawGoodSpeech", "is": false }
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "You missed it: a sober King, a reform, love everywhere. Revolting." }
+      ]
+    },
+    {
+      "moment": "PR2",
+      "copies": "PR2",
+      "edited": true,
+      "note": "the builder's PR2, edited: at the start of a day after the King has died, not on chapter 3",
+      "hours": { "from": 19, "to": 20 },
+      "when": [
+        { "who": "King", "fact": "KingHadDied", "is": true, "note": "\"chapter 3\": the King died on an earlier day (Dev_KingHadDied)" }
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "Alive again, wine in hand. Same recipe: dry king, bold lovebirds." },
+        { "speaker": "Devil", "text": "Then learn what Sir Sweats-a-lot wants. He's pulling a long shift by the statue." }
+      ]
+    },
+    {
+      "remind": "H302",
+      "copies": "H302",
+      "edited": true,
+      "note": "the builder's H302, edited: the door at ten, after the King has died before, not on chapter 3",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Queen", "fact": "Confessing", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true },
+        { "who": "King", "fact": "KingHadDied", "is": true, "note": "\"chapter 3\": the King died on an earlier day (Dev_KingHadDied)" }
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "Our nervous friend is at the royal door. Give him one good reason, in the form of a song." }
+      ]
+    },
+    {
+      "remind": "H303",
+      "copies": "H303",
+      "edited": true,
+      "note": "the builder's H303, edited: after the King has died before, not on chapter 3",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Queen", "fact": "Confessing", "is": false },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true },
+        { "who": "King", "fact": "KingHadDied", "is": true, "note": "\"chapter 3\": the King died on an earlier day (Dev_KingHadDied)" }
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "No confession tonight, so nothing changes. Don't let that door out of your sight, though." }
+      ]
+    },
+    {
+      "remind": "H304",
+      "copies": "H304",
+      "edited": true,
+      "note": "the builder's H304, edited: after the King has died before, not on chapter 3",
+      "hours": { "from": 22, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "Confessing", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide" },
+        { "who": "King", "fact": "KingHadDied", "is": true, "note": "\"chapter 3\": the King died on an earlier day (Dev_KingHadDied)" }
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "You soft fool, it worked! Hold [F] to the speech. I promise not to cry (no, I don't)." }
+      ]
+    },
+    {
+      "hint": "E31",
+      "copies": "E31",
+      "edited": true,
+      "note": "the builder's E31, edited: no confession by the day's close, after the King has died before, not on chapter 3",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Queen", "fact": "SentHome", "is": true },
+        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "King", "fact": "KingHadDied", "is": true, "note": "\"chapter 3\": the King died on an earlier day (Dev_KingHadDied)" }
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "Same recipe first: a dry King and two bold lovebirds." }
+      ]
+    },
+    {
+      "hint": "E32",
+      "copies": "E32",
+      "edited": true,
+      "note": "the builder's E32, edited: the King dead again by the day's close, after he has died before, not on chapter 3",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "Knight", "fact": "DeathAnnounced", "is": true },
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "King", "fact": "KingHadDied", "is": true, "note": "\"chapter 3\": the King died on an earlier day (Dev_KingHadDied)" }
+      ],
+      "lines": [
+        { "speaker": "Devil", "text": "He died alone again. At midnight, give the man at his door a reason." }
+      ]
+    }
+  ]
+}

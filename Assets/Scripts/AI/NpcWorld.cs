@@ -833,6 +833,12 @@ public class NpcWorld : MonoBehaviour
             return;
         }
         Role who = effect.who == Role.Default ? owner : effect.who;
+        if (!string.IsNullOrEmpty(effect.sound))
+        {
+            Trace($"{who} plays {effect.sound}");
+            if (m_Npcs.TryGetValue(who, out InternalState at)) Sfx.Play(effect.sound, at.transform.position);
+            return;
+        }
         if (m_Npcs.TryGetValue(who, out InternalState npc))
         {
             string before = npc.data.storyline;

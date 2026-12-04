@@ -77,6 +77,8 @@ public class Conversation : ScriptableObject
     [NonSerialized] public bool missesIfWaiting; // its entry's hours ending first sets Storyline If Missed
     // The Conversation Object its Conversation Interaction copied it from, if any.
     [NonSerialized] public Conversation source;
+    // FMOD events its Play Sound nodes play as it starts, each this many seconds in
+    [NonSerialized] public List<(string sound, float delay)> startSounds = new();
 
     // What being heard is remembered by: its Conversation Id, else the Conversation Object it was copied from, so every
     // NPC's copy of one conversation counts as heard together.

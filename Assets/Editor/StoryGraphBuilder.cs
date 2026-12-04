@@ -765,6 +765,13 @@ internal static partial class StoryGraphBuilder
         Node<OnSongModifier>(Fields(("Song", song), ("MakeLastLineCanReply", false), ("AllListenersHear", false),
             ("LoseCoherence", true)), Replies(ids));
 
+    // an FMOD event played at the character, e.g. Sound("SFX/Characters/Female/Queen No"), applying like a Set
+    private static Spec Sound(string path) => Node<PlaySoundAction>(Fields(("Sound", path)));
+
+    // under a Talk: played as the player starts it, delay seconds in
+    private static Spec SoundOnStart(string path, float delay = 0f) =>
+        Node<PlaySoundAction>(Fields(("Sound", path), ("OnConversationStart", true), ("DelaySeconds", delay)));
+
     private static Spec Set(Role who, FactAsset fact, float value = 1f) =>
         Node<SetStateAction>(Fields(("Who", who), ("Fact", fact), ("FactValue", value), ("WaitForInteraction", true)));
 
@@ -772,8 +779,11 @@ internal static partial class StoryGraphBuilder
         Node<SetStorylineAction>(Fields(("Who", Devil), ("ToStoryline", Chapter[chapter]), ("WaitForInteraction", true)));
 
     // The screen fades to black and the credits roll.
-    private static Spec Win() =>
-        Node<ScriptedEventAction>(Fields(("Event", s_Win), ("WaitForInteraction", true)));
+    private static Spec Win() => Scripted(s_Win);
+
+    // a Scripted Event started where a Set would apply
+    private static Spec Scripted(ScriptedEvent scripted) =>
+        Node<ScriptedEventAction>(Fields(("Event", scripted), ("WaitForInteraction", true)));
 
     private static Spec State(Role who, EmotionalState emotion = EmotionalState.NoValue, DrunkLevel drunk = DrunkLevel.NoValue,
         Activity activity = Activity.NoValue)

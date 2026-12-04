@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: The King approved my project
   m_EditorClassIdentifier: Assembly-CSharp::Song
   id: Story_KingApproved
-  InventoryTitle: King is funding Commander
-  Lyrics: 'A simping fool came to the monark,
+  InventoryTitle: Commander Got Funded
+  Lyrics: 'Buy your way out!
 
-    And walked back with gold and pride.
+    The king in a stupor unwinds the gold spool,
 
-    "The king has no money" is what they confide'
+    A venture of grievance, what a fool...'

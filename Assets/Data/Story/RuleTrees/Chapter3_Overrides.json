@@ -1,0 +1,39 @@
+{
+  "ruletree": "Chapter3_Overrides",
+  "note": "Chapter 3 plays as chapter 2: the chapter 2 trees cover it too, and the builder's chapter 3 scenes are taken out or copied without their chapter 3 talks. Only the Devil still knows it's chapter 3 (his hints, PR2, the good ending's CALL3, RC3 and CK06), and chapter 3 is where every later day stays until the game is won.",
+  "onChapters": [3],
+  "rules": [
+    {
+      "removes": ["I_DoorFree", "C_Boasting_Ch3", "Prn_Aside3"],
+      "note": "chapter 3's own: the Inquisitor's door talk with no murder (chapter 2's door, I_DoorOpen_Ch2, plays instead), the Commander shouting at the Inquisitor, and the Princess's aside about him"
+    },
+    {
+      "entry": "I_Statue_Ch3",
+      "copies": "I_Statue",
+      "edited": true,
+      "note": "the builder's I_Statue as it is in chapter 2: by his statue muttering, with no CK03 talk",
+      "who": "Inquisitor",
+      "hours": { "from": 19, "to": 22 },
+      "to": "Statue",
+      "starts": { "emotion": "Neutral" },
+      "body": [
+        {
+          "note": "autosays: muttered round and round, as in chapter 2",
+          "hush": [
+            { "speaker": "Inquisitor", "text": "...the music..." },
+            { "speaker": "Inquisitor", "text": "...get to the door..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "Kn_Speech_Ch3",
+      "copies": "Kn_Speech",
+      "edited": true,
+      "note": "the builder's Kn_Speech as it is in chapter 2: beside the King for the speech, with no CK04B talk",
+      "who": "Knight",
+      "hours": { "from": 23, "to": 24 },
+      "to": "beside ByKing"
+    }
+  ]
+}

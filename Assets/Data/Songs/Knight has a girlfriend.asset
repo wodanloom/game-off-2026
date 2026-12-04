@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Knight has a girlfriend
   m_EditorClassIdentifier: Assembly-CSharp::Song
   id: Story_KnightGirlfriend
-  InventoryTitle: Knight has a girlfriend
+  InventoryTitle: Knight Has a Girlfriend
   Lyrics: 'Youthful and gleamming, a mirror image
 
     but shattererd, as he''s not single

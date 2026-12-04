@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6376ec6b963145bd885dda408ce8f888, type: 3}
+  m_Name: KingDeathMusic
+  m_EditorClassIdentifier: Assembly-CSharp::ChangeSongEvent
+  theme:
+    forward:
+      Guid:
+        Data1: 1440363081
+        Data2: 1276980894
+        Data3: -1754803805
+        Data4: 157601662
+      Path: event:/Music/King Death
+    reverse:
+      Guid:
+        Data1: -516627425
+        Data2: 1105036610
+        Data3: 304111795
+        Data4: -746017443
+      Path: event:/Music/King Death Reverse
+  delaySeconds: 0

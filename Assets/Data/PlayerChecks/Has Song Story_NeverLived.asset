@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e343fe4b3ea9241a0972b76c7e2f8be3, type: 3}
+  m_Name: Has Song Story_NeverLived
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHasSong
+  song: {fileID: 11400000, guid: 1f86c35adb9ea6b4787e06b19615bca6, type: 2}

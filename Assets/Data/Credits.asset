@@ -19,8 +19,10 @@ MonoBehaviour:
     contributions:
     - Design
     - Production
-    - Narrative
+    - Narrative Design
     - Dialogue
+    - Soundtrack
+    - Narrative
   - authorName: Alvaro Herrasti
     contributions:
     - Design
@@ -29,8 +31,10 @@ MonoBehaviour:
     - Programming
     - Game Systems
     - Gameplay
-    - Audio Engineer
-    - Dialogue
+    - Audio Engineering
+    - Dialogue (A little)
+    - Narrative Design
+    - Sound
   - authorName: Manuel Herrasti
     contributions:
     - Design
@@ -57,7 +61,7 @@ MonoBehaviour:
     - Design
     - Music
     - Sound
-    - Audio Engineer
+    - Audio Engineering
   - authorName: 'Abe Morales (Fenomenomx) '
     contributions:
     - Charater Art

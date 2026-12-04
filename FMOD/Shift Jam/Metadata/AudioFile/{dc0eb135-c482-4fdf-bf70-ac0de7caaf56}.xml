@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{dc0eb135-c482-4fdf-bf70-ac0de7caaf56}">
+		<property name="assetPath">
+			<value>soviet-march_cut.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>69.120000000000005</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{1efb0371-b9bc-4453-859a-1e59af2ce7b4}</destination>
+		</relationship>
+	</object>
+</objects>

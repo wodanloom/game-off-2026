@@ -1,0 +1,1513 @@
+{
+  "ruletree": "Chapter1_Overrides",
+  "note": "Chapter 1 copies of the builder's Commander entries and the talks he's in. Each \"copies\" its builder entry: the build checks it's the same but for the chapter, and has it yield to whatever beat the original, so it wins and loses as that did. Still from the builder, as rules: his dance moods (Hops, Trudges) and the evening's Moods.",
+  "onChapters": [1],
+  "rules": [
+    {
+      "entry": "Pr_Pitch_Ch1",
+      "copies": "Pr_Pitch",
+      "note": "the builder's Pr_Pitch: the Commander pitches the church money to the Priest by the gallery, and the Priest gives Forgiveness+",
+      "who": "Priest",
+      "hours": { "from": 19, "to": 23 },
+      "when": [
+        { "who": "Commander", "fact": "ToPriest", "is": true, "note": "sent by \"The Church is Money\" in the Duchess's talk once he's caught out" }
+      ],
+      "to": "Gallery",
+      "body": [
+        {
+          "if": ["ready Default"],
+          "do": [
+            {
+              "note": "sets: happy and not sulking once he is there",
+              "sets": [
+                { "who": "Default", "emotion": "Happy", "activity": "None" }
+              ]
+            }
+          ]
+        }
+      ],
+      "talk": {
+        "note": "interaction: the pitch with Q, the Commander and the Priest",
+        "id": "CB12",
+        "gate": ["from chapter 1"],
+        "hush": [
+          { "speaker": "Priest", "text": "...would they stand..." }
+        ],
+        "lines": [
+          { "speaker": "Commander", "text": "Holy Father, sacred Bro. Picture \"forgiveness\", but with a premium tier." },
+          { "speaker": "Priest", "text": "A what? With a what?" },
+          { "speaker": "Commander", "text": "Forgiveness Plus. A monthly subscription to... experience God!" },
+          { "speaker": "Commander", "text": "Skip the line, sins pre-cleared, direct connection upstairs." },
+          { "speaker": "Priest", "text": "Would people come? Would they sit and stand, and sit and stand?" },
+          { "speaker": "Commander", "text": "Packed house, Bro. Sunday revenue goes vertical. Now, about my banners–" },
+          { "speaker": "Priest", "text": "Forgiveness Plus, huh? I've thought of it. Just now. Entirely without you." },
+          { "speaker": "Commander", "text": "...Bro." },
+          { "speaker": "Priest", "text": "Rise, everyone! There's nobody here yet, but rise!", "song": "Story_Forgiveness" },
+          {
+            "speaker": "Priest",
+            "text": "Forgiveness+ would fill the church",
+            "journal": true,
+            "where": "Upstairs, where the Father broods, once someone brings him an idea."
+          }
+        ],
+        "then": [
+          { "speaker": "Priest", "text": "...banners... standing room..." }
+        ]
+      }
+    },
+    {
+      "entry": "C_Wait_Ch1",
+      "copies": "C_Wait",
+      "note": "the builder's C_Wait: waiting by the King for his audience, happy",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 20 },
+      "to": "ByKing",
+      "starts": { "emotion": "Happy" }
+    },
+    {
+      "entry": "C_Aud_Ch1",
+      "copies": "C_Aud",
+      "note": "the builder's C_Aud: his audience with the King (the talk is the King's K_AudCo)",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 20 },
+      "when": [
+        { "who": "King", "fact": "AudienceStep", "is": 3 }
+      ],
+      "to": "BelowStairs",
+      "body": [
+        {
+          "note": "autosays: muttered for 7 seconds, then the audience is over",
+          "timer": 7,
+          "id": "C_Aud",
+          "fragments": [
+            { "speaker": "Commander", "text": "...my sick pitch..." }
+          ],
+          "sets": [
+            { "who": "King", "fact": "AudienceStep", "value": 4 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Boasting_Ch1",
+      "copies": "C_Boasting",
+      "note": "the builder's C_Boasting: boasting at the table, deaf to the calls for wine until a song lands on the boast (the talk is the Duchess's D_Boast)",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "King", "fact": "AudienceStep", "atLeast": 4 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "BoastAnswered", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: his brags, round and round",
+          "hush": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Think_Ch1",
+      "copies": "C_Think",
+      "note": "the builder's C_Think: caught out by \"the kingdom has no money\", he thinks it over",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Duchess", "heard": "Story_NoMoney" },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "Commander", "fact": "CaughtStep", "is": 0 }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: said once, then he takes the King a cup",
+          "autoOnly": [
+            { "pause": 3.5 },
+            { "speaker": "Commander", "text": "I have to think" },
+            { "speaker": "Commander", "text": "what to do" }
+          ],
+          "id": "C_Think",
+          "sets": [
+            { "who": "Commander", "fact": "CaughtStep", "value": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Wine_Ch1",
+      "copies": "C_Wine",
+      "note": "the builder's C_Wine: one more cup for the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Duchess", "heard": "Story_NoMoney" },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "Commander", "fact": "CaughtStep", "is": 1 }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Here's the wine, Sir" }
+          ],
+          "id": "C_Wine",
+          "sets": [
+            { "who": "Commander", "fact": "CaughtStep", "value": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Wonder_Ch1",
+      "copies": "C_Wonder",
+      "note": "the builder's C_Wonder: back at the table, wondering where the money could come from, which opens the Duchess's CB09",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Duchess", "heard": "Story_NoMoney" },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "Commander", "fact": "CaughtStep", "is": 2 }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: said once",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "... Money..." },
+            { "speaker": "Commander", "text": "from where?" }
+          ],
+          "id": "C_Wonder",
+          "sets": [
+            { "who": "Commander", "fact": "CaughtStep", "value": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_0_Ch1",
+      "copies": "C_Table_0",
+      "note": "the builder's C_Table_0: wine round 1, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 0 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_0",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Rise and grind, Your Basedness! Coming up!" }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 1 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_0_Ch1",
+      "copies": "C_Run_0",
+      "note": "the builder's C_Run_0: wine round 1, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 1 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Hydration is a mindset, Sire!" }
+          ],
+          "id": "C_Run_0",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 2 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_1_Ch1",
+      "copies": "C_Table_1",
+      "note": "the builder's C_Table_1: wine round 2, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 2 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_1",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Say less, my liege. Say less." }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 3 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_1_Ch1",
+      "copies": "C_Run_1",
+      "note": "the builder's C_Run_1: wine round 2, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 3 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Iconic nickname. Adding it to my personal brand." }
+          ],
+          "id": "C_Run_1",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 4 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_2_Ch1",
+      "copies": "C_Table_2",
+      "note": "the builder's C_Table_2: wine round 3, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 4 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_2",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Rise and grind, Your Basedness! Coming up!" }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 5 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_2_Ch1",
+      "copies": "C_Run_2",
+      "note": "the builder's C_Run_2: wine round 3, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 5 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Hydration is a mindset, Sire!" }
+          ],
+          "id": "C_Run_2",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 6 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_3_Ch1",
+      "copies": "C_Table_3",
+      "note": "the builder's C_Table_3: wine round 4, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 6 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_3",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Say less, my liege. Say less." }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 7 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_3_Ch1",
+      "copies": "C_Run_3",
+      "note": "the builder's C_Run_3: wine round 4, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 7 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Iconic nickname. Adding it to my personal brand." }
+          ],
+          "id": "C_Run_3",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 8 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_4_Ch1",
+      "copies": "C_Table_4",
+      "note": "the builder's C_Table_4: wine round 5, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 8 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_4",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Rise and grind, Your Basedness! Coming up!" }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 9 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_4_Ch1",
+      "copies": "C_Run_4",
+      "note": "the builder's C_Run_4: wine round 5, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 9 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Hydration is a mindset, Sire!" }
+          ],
+          "id": "C_Run_4",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 10 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_5_Ch1",
+      "copies": "C_Table_5",
+      "note": "the builder's C_Table_5: wine round 6, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 10 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_5",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Say less, my liege. Say less." }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 11 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_5_Ch1",
+      "copies": "C_Run_5",
+      "note": "the builder's C_Run_5: wine round 6, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 11 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Iconic nickname. Adding it to my personal brand." }
+          ],
+          "id": "C_Run_5",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_6_Ch1",
+      "copies": "C_Table_6",
+      "note": "the builder's C_Table_6: wine round 7, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 12 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_6",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Rise and grind, Your Basedness! Coming up!" }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 13 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_6_Ch1",
+      "copies": "C_Run_6",
+      "note": "the builder's C_Run_6: wine round 7, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 13 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Hydration is a mindset, Sire!" }
+          ],
+          "id": "C_Run_6",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 14 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_7_Ch1",
+      "copies": "C_Table_7",
+      "note": "the builder's C_Table_7: wine round 8, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 14 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_7",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Say less, my liege. Say less." }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 15 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_7_Ch1",
+      "copies": "C_Run_7",
+      "note": "the builder's C_Run_7: wine round 8, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 15 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Iconic nickname. Adding it to my personal brand." }
+          ],
+          "id": "C_Run_7",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 16 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_8_Ch1",
+      "copies": "C_Table_8",
+      "note": "the builder's C_Table_8: wine round 9, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 16 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_8",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Rise and grind, Your Basedness! Coming up!" }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 17 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_8_Ch1",
+      "copies": "C_Run_8",
+      "note": "the builder's C_Run_8: wine round 9, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 17 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Hydration is a mindset, Sire!" }
+          ],
+          "id": "C_Run_8",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 18 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_9_Ch1",
+      "copies": "C_Table_9",
+      "note": "the builder's C_Table_9: wine round 10, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 18 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_9",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Say less, my liege. Say less." }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 19 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_9_Ch1",
+      "copies": "C_Run_9",
+      "note": "the builder's C_Run_9: wine round 10, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 19 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Iconic nickname. Adding it to my personal brand." }
+          ],
+          "id": "C_Run_9",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 20 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_10_Ch1",
+      "copies": "C_Table_10",
+      "note": "the builder's C_Table_10: wine round 11, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 20 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_10",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Rise and grind, Your Basedness! Coming up!" }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 21 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_10_Ch1",
+      "copies": "C_Run_10",
+      "note": "the builder's C_Run_10: wine round 11, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 21 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Hydration is a mindset, Sire!" }
+          ],
+          "id": "C_Run_10",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 22 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Table_11_Ch1",
+      "copies": "C_Table_11",
+      "note": "the builder's C_Table_11: wine round 12, at the table between runs to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 22 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "beside NorthTableLeft",
+      "body": [
+        {
+          "note": "autosays: brags for 15 seconds, then he answers the call",
+          "timer": 15,
+          "id": "C_Table_11",
+          "fragments": [
+            { "speaker": "Commander", "text": "...he didn't say no..." },
+            { "speaker": "Commander", "text": "...which is like saying yes..." },
+            { "speaker": "Commander", "text": "...some deets..." },
+            { "speaker": "Commander", "text": "...taken care of..." }
+          ],
+          "closing": [
+            { "speaker": "Commander", "text": "Say less, my liege. Say less." }
+          ],
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 23 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Run_11_Ch1",
+      "copies": "C_Run_11",
+      "note": "the builder's C_Run_11: wine round 12, the cup taken to the King",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "BoastAnswered", "is": true },
+        { "who": "Commander", "fact": "WineStep", "is": 23 },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once he is there",
+          "autoOnly": [
+            { "speaker": "Commander", "text": "Iconic nickname. Adding it to my personal brand." }
+          ],
+          "id": "C_Run_11",
+          "sets": [
+            { "who": "Commander", "fact": "WineStep", "value": 24 }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Priest_Ch1",
+      "copies": "C_Priest",
+      "note": "the builder's C_Priest: won over by Forgiveness+, off to the Priest",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Commander", "fact": "Distracted", "is": true }
+      ],
+      "to": "beside Gallery"
+    },
+    {
+      "entry": "C_Idle_Ch1",
+      "copies": "C_Idle",
+      "note": "the builder's C_Idle: by the King when nothing else is on",
+      "who": "Commander",
+      "hours": { "from": 20, "to": 22 },
+      "to": "ByKing"
+    },
+    {
+      "entry": "C_Pitch_Ch1",
+      "copies": "C_Pitch",
+      "note": "the builder's C_Pitch: off to pitch the Priest, whenever he is sent; at the ball it takes him out of the dance",
+      "who": "Commander",
+      "hours": { "from": 19, "to": 23 },
+      "when": [
+        { "who": "Commander", "fact": "ToPriest", "is": true }
+      ],
+      "to": "beside Gallery",
+      "body": [
+        {
+          "note": "autosays: muttered round and round while he waits on the Priest",
+          "hush": [
+            { "speaker": "Commander", "text": "...premium..." }
+          ]
+        },
+        {
+          "sets": [
+            { "who": "Default", "activity": "None" }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Dance_1_Ch1",
+      "copies": "C_Dance_1",
+      "note": "the builder's C_Dance_1: in the round, step 1",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 0 }
+      ],
+      "to": "Story_Ring_6",
+      "body": [
+        {
+          "note": "autosays: round and round as he dances",
+          "hush": [
+            { "speaker": "Commander", "text": "...funded fireworks..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Dance_2_Ch1",
+      "copies": "C_Dance_2",
+      "note": "the builder's C_Dance_2: in the round, step 2",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 1 }
+      ],
+      "to": "Story_Ring_7",
+      "body": [
+        {
+          "note": "autosays: round and round as he dances",
+          "hush": [
+            { "speaker": "Commander", "text": "...funded fireworks..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Dance_3_Ch1",
+      "copies": "C_Dance_3",
+      "note": "the builder's C_Dance_3: in the round, step 3",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 2 }
+      ],
+      "to": "Story_Ring_8",
+      "body": [
+        {
+          "note": "autosays: round and round as he dances",
+          "hush": [
+            { "speaker": "Commander", "text": "...funded fireworks..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Dance_4_Ch1",
+      "copies": "C_Dance_4",
+      "note": "the builder's C_Dance_4: in the round, step 4",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 3 }
+      ],
+      "to": "Story_Ring_9",
+      "body": [
+        {
+          "note": "autosays: round and round as he dances",
+          "hush": [
+            { "speaker": "Commander", "text": "...funded fireworks..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_DanceCaught_1_Ch1",
+      "copies": "C_DanceCaught_1",
+      "note": "the builder's C_DanceCaught_1: in the round, caught out, step 1",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Duchess", "heard": "Story_NoMoney" },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 0 }
+      ],
+      "to": "Story_Ring_6",
+      "body": [
+        {
+          "note": "autosays: round and round as he dances",
+          "hush": [
+            { "speaker": "Commander", "text": "...everything costs money..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_DanceCaught_2_Ch1",
+      "copies": "C_DanceCaught_2",
+      "note": "the builder's C_DanceCaught_2: in the round, caught out, step 2",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Duchess", "heard": "Story_NoMoney" },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 1 }
+      ],
+      "to": "Story_Ring_7",
+      "body": [
+        {
+          "note": "autosays: round and round as he dances",
+          "hush": [
+            { "speaker": "Commander", "text": "...everything costs money..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_DanceCaught_3_Ch1",
+      "copies": "C_DanceCaught_3",
+      "note": "the builder's C_DanceCaught_3: in the round, caught out, step 3",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Duchess", "heard": "Story_NoMoney" },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 2 }
+      ],
+      "to": "Story_Ring_8",
+      "body": [
+        {
+          "note": "autosays: round and round as he dances",
+          "hush": [
+            { "speaker": "Commander", "text": "...everything costs money..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_DanceCaught_4_Ch1",
+      "copies": "C_DanceCaught_4",
+      "note": "the builder's C_DanceCaught_4: in the round, caught out, step 4",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Duchess", "heard": "Story_NoMoney" },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 3 }
+      ],
+      "to": "Story_Ring_9",
+      "body": [
+        {
+          "note": "autosays: round and round as he dances",
+          "hush": [
+            { "speaker": "Commander", "text": "...everything costs money..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "C_Party_1_Ch1",
+      "copies": "C_Party_1",
+      "note": "the builder's C_Party_1: in the round, the lovers blessed, step 1",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 0 }
+      ],
+      "to": "Story_Ring_6"
+    },
+    {
+      "entry": "C_Party_2_Ch1",
+      "copies": "C_Party_2",
+      "note": "the builder's C_Party_2: in the round, the lovers blessed, step 2",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 1 }
+      ],
+      "to": "Story_Ring_7"
+    },
+    {
+      "entry": "C_Party_3_Ch1",
+      "copies": "C_Party_3",
+      "note": "the builder's C_Party_3: in the round, the lovers blessed, step 3",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 2 }
+      ],
+      "to": "Story_Ring_8"
+    },
+    {
+      "entry": "C_Party_4_Ch1",
+      "copies": "C_Party_4",
+      "note": "the builder's C_Party_4: in the round, the lovers blessed, step 4",
+      "who": "Commander",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Commander", "fact": "ToPriest", "is": false },
+        { "who": "RedBaron", "fact": "DanceStep", "is": 3 }
+      ],
+      "to": "Story_Ring_9"
+    },
+    {
+      "entry": "Co_SpeechD_Ch1",
+      "copies": "Co_SpeechD",
+      "note": "the builder's Co_SpeechD: in the crowd below the throne for the drunk speech",
+      "who": "Commander",
+      "hours": { "from": 23, "to": 24 },
+      "to": "Story_Crowd_3",
+      "talk": {
+        "note": "interaction: his whole say with Q, open once the Queen has cut in; muttered meanwhile",
+        "id": "SPD-Co",
+        "waitEntry": false,
+        "gate": [
+          "from chapter 1",
+          { "who": "Queen", "fact": "SentHome", "is": true }
+        ],
+        "hush": [
+          { "speaker": "Commander", "text": "...bro, he's gone..." }
+        ],
+        "lines": [
+          { "speaker": "Commander", "text": "Big speech energy. Zero action items. Respect." },
+          { "speaker": "Commander", "text": "He said 'baker'. Am I the baker? Am I funded?" }
+        ]
+      }
+    },
+    {
+      "entry": "D_Caught_Ch1",
+      "copies": "D_Caught",
+      "note": "the builder's D_Caught: the Commander caught out; sent to the Priest with the church song, or still won over by Forgiveness+",
+      "who": "Duchess",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        { "who": "Duchess", "heard": "Story_NoMoney" },
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Commander", "fact": "ToPriest", "is": false }
+      ],
+      "to": "NorthTableLeft",
+      "talk": {
+        "note": "interaction: with Q once he has wondered where the money could come from",
+        "id": "CB09",
+        "gate": [
+          "from chapter 1",
+          { "who": "Commander", "fact": "CaughtStep", "atLeast": 3 }
+        ],
+        "hush": [
+          { "speaker": "Duchess", "text": "...some deets..." },
+          { "speaker": "Duchess", "text": "...pre-Reverend..." }
+        ],
+        "lines": [
+          { "speaker": "Commander", "text": "Yeah, so, we're pivoting. Pre-revenue. Super normal." },
+          { "speaker": "Duchess", "text": "Pre-Reverend? Like a tiny little priest?" },
+          { "speaker": "Commander", "text": "No! Like money that hasn't happened yet." },
+          {
+            "speaker": "Commander",
+            "text": "The Commander doesn't know where the money will come from",
+            "journal": true,
+            "where": "Caught out at table. He'll still be fretting when the music starts."
+          },
+          { "speaker": "Commander", "text": "...Where am I gonna find the money?" }
+        ],
+        "songs": [
+          {
+            "song": "Story_ChurchMoney",
+            "note": "solves chapter 1: he leaves to pitch the Priest",
+            "replies": [
+              { "speaker": "Commander", "text": "The church? Bro. BRO. Untapped market. Hold my goblet." },
+              { "speaker": "Duchess", "text": "Commander! Where are you absconding? Is it far?" }
+            ],
+            "sets": [
+              { "who": "Commander", "emotion": "Happy" },
+              { "who": "Devil", "fact": "PriestSolved" },
+              { "who": "Commander", "fact": "ToPriest" }
+            ]
+          },
+          {
+            "song": "Story_Forgiveness",
+            "note": "he forgets the wine for good",
+            "replies": [
+              { "speaker": "Commander", "text": "Wait. Premium forgiveness? Recurring revenue? SO many banners." },
+              { "speaker": "Commander", "text": "Duchess, babe, hold that thought. Forever, if possible." },
+              { "speaker": "Duchess", "text": "Certainly, dear. I shall nurse it like a baby." }
+            ],
+            "sets": [
+              { "who": "Commander", "emotion": "Happy" },
+              { "who": "Commander", "fact": "Distracted" }
+            ]
+          }
+        ],
+        "then": [
+          { "speaker": "Duchess", "text": "...no money, darling..." }
+        ]
+      }
+    },
+    {
+      "entry": "D_Boast_Ch1",
+      "copies": "D_Boast",
+      "note": "the builder's D_Boast: the Commander boasts to her until the right song lands on his last bubble",
+      "who": "Duchess",
+      "hours": { "from": 19, "to": 22 },
+      "when": [
+        "not chapter 0",
+        { "who": "Commander", "fact": "Distracted", "is": false },
+        { "who": "Duchess", "heard": "Story_NoMoney", "not": true }
+      ],
+      "to": "NorthTableLeft",
+      "sets": [
+        { "who": "Default", "emotion": "Neutral" }
+      ],
+      "talk": {
+        "note": "interaction: his boast with Q",
+        "id": "CB06",
+        "gate": ["from chapter 1"],
+        "hush": [
+          { "speaker": "Duchess", "text": "...the funds..." }
+        ],
+        "lines": [
+          { "speaker": "Commander", "text": "So I walk up to the King. Alpha stance. Total sigma." },
+          { "speaker": "Duchess", "text": "Sigma! The little Greek one? How cultured." },
+          { "speaker": "Duchess", "text": "And what happened next? I'm positively nauseous with anticipation." },
+          { "speaker": "Commander", "text": "BOOM. What happened was that I nailed it. I got A-pproved by our big dog, the King.", "song": "Story_KingApproved" },
+          {
+            "speaker": "Duchess",
+            "text": "The Commander says the King approved the project",
+            "journal": true,
+            "where": "Boasted over the table nearest the throne, before the music."
+          },
+          { "speaker": "Duchess", "text": "And the capital? Has he granted you the... remuneration, dear?" },
+          { "speaker": "Commander", "text": "Oh yeah. The stash. The seed round. Super liquid." },
+          { "speaker": "Duchess", "text": "Liquid? Oh no, did it spill?" },
+          {
+            "speaker": "Commander",
+            "text": "The Commander says the project is funded",
+            "journal": true,
+            "where": "So he says. Someone at court counts every coin, mind."
+          },
+          { "speaker": "Commander", "text": "I've got the money for it." }
+        ],
+        "songs": [
+          {
+            "song": "Story_NoMoney",
+            "note": "catches him out",
+            "replies": [
+              { "speaker": "Duchess", "text": "How come there's no money? But, dear, wasn't it all consummated?" }
+            ],
+            "sets": [
+              { "who": "Commander", "emotion": "Sad" },
+              { "who": "Commander", "fact": "BoastAnswered" }
+            ]
+          },
+          {
+            "song": "Story_Forgiveness",
+            "note": "he forgets the wine for good",
+            "replies": [
+              { "speaker": "Commander", "text": "Wait. Premium forgiveness? Recurring revenue? SO many banners." },
+              { "speaker": "Commander", "text": "Duchess, babe, hold that thought. Forever, if possible." },
+              { "speaker": "Duchess", "text": "Certainly, dear. I shall nurse it like a baby." }
+            ],
+            "sets": [
+              { "who": "Commander", "fact": "BoastAnswered" },
+              { "who": "Commander", "emotion": "Happy" },
+              { "who": "Commander", "fact": "Distracted" }
+            ]
+          },
+          {
+            "song": "Story_KingApproved",
+            "herring": true,
+            "replies": [
+              { "speaker": "Commander", "text": "Fool? Ha I wanna see your project..." },
+              { "speaker": "Commander", "text": "But maybe I can be your angel investor??" }
+            ]
+          },
+          {
+            "song": "Story_KnightGirlfriend",
+            "herring": true,
+            "replies": [
+              { "speaker": "Duchess", "text": "A paramour? Which knight? Omit no lurid particular." }
+            ]
+          },
+          {
+            "song": "Story_ChurchMoney",
+            "herring": true,
+            "replies": [
+              { "speaker": "Commander", "text": "Church money? Cute. Already funded, bro." }
+            ]
+          }
+        ],
+        "then": [
+          { "speaker": "Duchess", "text": "...fascinating, truly..." }
+        ]
+      }
+    },
+    {
+      "entry": "K_AudCo_Ch1",
+      "copies": "K_AudCo",
+      "note": "the builder's K_AudCo: the King's audience with the Commander",
+      "who": "King",
+      "hours": { "from": 19, "to": 20 },
+      "when": [
+        { "who": "King", "fact": "AudienceStep", "is": 3 }
+      ],
+      "to": "StairsTop",
+      "talk": {
+        "note": "interaction: the audience with Q",
+        "id": "CB04",
+        "gate": ["from chapter 1"],
+        "hush": [
+          { "speaker": "King", "text": "...who was this guy?..." }
+        ],
+        "lines": [
+          { "speaker": "Commander", "text": "Your Basedness! Pitch time. A royal brand. Banners. SCALABLE banners." },
+          { "speaker": "King", "text": "Does it come with a full cup?" },
+          { "speaker": "Commander", "text": "It comes with passive income, Sire. Ten-X the banners, the peasants buy merch–" },
+          { "speaker": "King", "text": "Splendid. Fetch me my wine." },
+          { "speaker": "Commander", "text": "Get your wine? I, uh– I mean. Haha, good one, bro." },
+          { "speaker": "Commander", "text": "'Course top alphas like us are gonna need a little top-shelf \"vino\"." },
+          { "speaker": "King", "text": "...What." },
+          { "speaker": "King", "text": "You are my new cupbearer. Bring me the good ripe grape, and keep it coming!" },
+          { "speaker": "Commander", "text": "Cupbearer. Crown-adjacent. Love that for my brand. On it, Your Basedness!" },
+          {
+            "speaker": "Commander",
+            "text": "The Commander pitched a project and the King didn't listen",
+            "journal": true,
+            "where": "Begun before the throne. Such men nurse their pride over a feast table."
+          },
+          {
+            "speaker": "Commander",
+            "text": "The Commander is bringing wine to the King",
+            "journal": true,
+            "where": "Fresh from the audiences. Follow the braggart, find the bottle."
+          },
+          { "speaker": "Commander", "text": "The Commander is a kiss-ass", "journal": true, "where": "Witnessed at the foot of the throne, early on." }
+        ],
+        "after": [
+          { "who": "King", "fact": "AudienceStep", "value": 4 }
+        ]
+      }
+    },
+    {
+      "entry": "K_S1_Ch1",
+      "copies": "K_S1",
+      "note": "the builder's K_S1: the King's drunk speech at the top of the stairs, said aloud 2 seconds after he gets there, and listened to with Q",
+      "who": "King",
+      "hours": { "from": 23, "to": 24 },
+      "to": "StairsTop",
+      "body": [
+        {
+          "note": "autosays: the speech said aloud once, at the quicker bubble pace so it fits the last hour",
+          "auto": {
+            "pace": "bubble",
+            "lines": [
+              { "pause": 2 },
+              { "speaker": "King", "text": "Friends, nobles... *hic*... and one laaarge candle." },
+              { "speaker": "King", "text": "We deserrrve a Kingdom where the baker gets to eat the *hic* bread!" },
+              { "speaker": "King", "text": "But the council says \"precedent\", the bishop says \"tradition\"..." },
+              { "speaker": "King", "text": "...and I say \"wine\". *Hic!* A crown can't move. It only sits." },
+              { "speaker": "King", "text": "And yes, I'm on your side. Those of you who go without. *Hic*!" },
+              { "speaker": "King", "text": "And my Qu–Queen! My wife... my best friend... I see you. It's alright. Truly." },
+              { "speaker": "King", "text": "You two deserve happy. To be happy, you two. I *hic* mean it." },
+              { "speaker": "King", "text": "Nothing shifts. Nothing ever shifts. In conclusion... hat." }
+            ]
+          }
+        },
+        {
+          "sets": [
+            { "who": "Default", "drunk": "Drunk" }
+          ]
+        },
+        {
+          "talk": {
+            "note": "interaction: the speech with Q; heard, King.SpeechHeard has the Queen cut in at once",
+            "id": "SL01",
+            "gate": ["from chapter 1"],
+            "lines": [
+              { "speaker": "King", "text": "Friends, nobles... *hic*... and one laaarge candle." },
+              {
+                "speaker": "King",
+                "text": "We deserrrve a Kingdom where the baker gets to eat the *hic* bread!",
+                "journal": "the King's vision",
+                "where": "Slurred from the throne, late in the evening."
+              },
+              { "speaker": "King", "text": "But the council says \"precedent\", the bishop says \"tradition\"..." },
+              { "speaker": "King", "text": "...and I say \"wine\". *Hic!* A crown can't move. It only sits." },
+              { "speaker": "King", "text": "And yes, I'm on your side. Those of you who go without. *Hic*!" },
+              {
+                "speaker": "King",
+                "text": "And my Qu–Queen! My wife... my best friend... I see you. It's alright. Truly.",
+                "journal": "the King knows",
+                "where": "Slurred from the throne, late in the evening."
+              },
+              { "speaker": "King", "text": "You two deserve happy. To be happy, you two. I *hic* mean it.", "song": "Story_KingKnows" },
+              { "speaker": "King", "text": "Nothing shifts. Nothing ever shifts. In conclusion... hat." }
+            ],
+            "after": [
+              { "who": "King", "fact": "SpeechHeard" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "entry": "Q_CutIn_Ch1",
+      "copies": "Q_CutIn",
+      "note": "the builder's Q_CutIn: the Queen cuts the speech off once the King has said it all; her wait is his walk over (7s), his beat (2s) and his lines at bubble pace. Shorten the speech and this pause should go down with it",
+      "who": "Queen",
+      "hours": { "from": 23, "to": 24 },
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said once the speech is over, then she sends him home",
+          "autoOnly": [
+            { "pause": 42.75 },
+            { "speaker": "Queen", "text": "Which takes us to... the end. Good night, everyone!" }
+          ],
+          "id": "Q_CutIn",
+          "sets": [
+            { "who": "Queen", "fact": "SentHome" }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "Q_CutInNow_Ch1",
+      "copies": "Q_CutInNow",
+      "note": "the builder's Q_CutInNow: the speech listened to with Q, she cuts in at once",
+      "who": "Queen",
+      "hours": { "from": 23, "to": 24 },
+      "when": [
+        { "who": "King", "fact": "SpeechHeard", "is": true }
+      ],
+      "to": "ByKing",
+      "body": [
+        {
+          "note": "autosays: said at once, then she sends him home",
+          "autoOnly": [
+            { "speaker": "Queen", "text": "Which takes us to... the end. Good night, everyone!" }
+          ],
+          "id": "Q_CutInNow",
+          "sets": [
+            { "who": "Queen", "fact": "SentHome" }
+          ]
+        }
+      ]
+    }
+  ]
+}

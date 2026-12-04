@@ -15,13 +15,37 @@ public class GameMix : MonoBehaviour
     private static PlayerSounds.Theme? s_Theme; // null: the main theme
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatics() => s_Theme = null;
+    static void ResetStatics()
+    {
+        s_Theme = null;
+        s_Story = default;
+        s_StorySince = null;
+    }
+
+    private static EventInstance s_Story;                   // a snapshot a scripted event holds, see HoldStory
+    private static (int cycle, float at)? s_StorySince;     // the cycle and world clock it was held at; null: none held
+
+    // a scripted event's snapshot, e.g. the pause lowpass as the Queen screams: held until ReleaseStory, a new day or a rewind
+    // to before it, and meanwhile time freezing for Devil lines or the pause menu neither holds nor lets go of the pause snapshot
+    public static void HoldStory(EventReference snapshot)
+    {
+        Hold(ref s_Story, default, false);
+        Hold(ref s_Story, snapshot, true);
+        s_StorySince = (NpcWorld.Instance != null ? NpcWorld.Instance.Cycle : 0, AdvancingClock.Instance != null ? AdvancingClock.Instance.Seconds : 0f);
+    }
+
+    public static void ReleaseStory()
+    {
+        Hold(ref s_Story, default, false);
+        s_StorySince = null;
+    }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void Create() => DontDestroyOnLoad(new GameObject(nameof(GameMix), typeof(GameMix)));
 
     // the music under everything from now on, e.g. the intro's; null, or a theme with no event: back to the main theme
     public static void SetTheme(PlayerSounds.Theme? theme) => s_Theme = theme;
+    public static PlayerSounds.Theme? Theme => s_Theme;
 
     void Update()
     {
@@ -31,7 +55,10 @@ public class GameMix : MonoBehaviour
         RuntimeManager.StudioSystem.setParameterByName("Speed", speed);
         if (StartScreen.Showing) Hold(ref music, default, false); // the start screen is silent
         else PlayTheme(s_Theme is { } theme && !theme.forward.IsNull ? theme : sounds.mainTheme, speed < 0f);
-        Hold(ref pausedMix, sounds.pauseSnapshot, CharacterTime.World == TimeState.Frozen); // the pause menu and Devil lines
+        if (s_StorySince is { } since && (NpcWorld.Instance == null || AdvancingClock.Instance == null || NpcWorld.Instance.Cycle != since.cycle
+                                          || AdvancingClock.Instance.Seconds < since.at)) ReleaseStory();
+        // the pause menu and Devil lines, unless a scripted event holds a snapshot
+        if (s_StorySince == null) Hold(ref pausedMix, sounds.pauseSnapshot, CharacterTime.World == TimeState.Frozen);
         Hold(ref fastMix, sounds.fastForwardSnapshot, fast);
         Pause();
         FastForward(fast);
@@ -40,6 +67,7 @@ public class GameMix : MonoBehaviour
 
     void OnDestroy()
     {
+        ReleaseStory();
         FastForward(false);
         PauseMenu(false);
         Hold(ref music, default, false);
