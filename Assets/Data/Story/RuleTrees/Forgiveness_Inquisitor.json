@@ -62,8 +62,9 @@
     },
     {
       "entry": "I_Excuses",
+      "note": "he stays behind the column through nine, instead of going back to his statue; at ten I_Lurk_Ch2 keeps him there till he heads for the door",
       "who": "Inquisitor",
-      "hours": { "from": 20, "to": 21 },
+      "hours": { "from": 20, "to": 22 },
       "when": [
         { "who": "Princess", "fact": "Prn_TakesSeat_Go", "is": true, "note": "the King called him over" },
         { "who": "Treasurer", "fact": "Heard_CB08B", "is": true, "note": "the pitch has been heard" }
@@ -79,6 +80,40 @@
         { "pause": 2 },
         { "speaker": "King", "text": "Huh... When did the Inquisitor become so..." },
         { "speaker": "King", "text": "formidably bodied?" }
+      ],
+      "body": [
+        {
+          "note": "autosays: his mutters from the statue (I_Statue), round and round once he's there",
+          "hush": [
+            { "speaker": "Inquisitor", "text": "...the music..." },
+            { "speaker": "Inquisitor", "text": "...get to the door..." }
+          ]
+        }
+      ]
+    },
+    {
+      "entry": "I_Lurk_Ch2",
+      "copies": "I_Lurk",
+      "edited": true,
+      "note": "the builder's I_Lurk, edited: once he's left for the column (I_Excuses) he waits there for the King to be in his room, not by his statue",
+      "who": "Inquisitor",
+      "hours": { "from": 22, "to": 23 },
+      "when": [
+        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Inquisitor", "heard": "Story_OnYourSide", "not": true },
+        { "who": "King", "fact": "KingInRoom", "is": false },
+        { "who": "Princess", "fact": "Prn_TakesSeat_Go", "is": true, "note": "as I_Excuses: he went behind the column" },
+        { "who": "Treasurer", "fact": "Heard_CB08B", "is": true }
+      ],
+      "to": "Behind_NorthWest_Column",
+      "body": [
+        {
+          "note": "autosays: the same mutters as through nine",
+          "hush": [
+            { "speaker": "Inquisitor", "text": "...the music..." },
+            { "speaker": "Inquisitor", "text": "...get to the door..." }
+          ]
+        }
       ]
     },
     {

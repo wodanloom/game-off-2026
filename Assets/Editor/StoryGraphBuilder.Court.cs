@@ -561,6 +561,8 @@ internal static partial class StoryGraphBuilder
         void Trudges(Role role, EmotionalState emotion, params Condition[] when) =>
             Rule(role, P4, P5, when, Cue(State(Role.Default, emotion, activity: Activity.None)));
 
+        // forgiveness+ sung, in any chapter: the sober evening's talks, and none of the drinking ones with songs to answer;
+        // only the lovers wait on the confession
         Condition sober = Yes(Commander, Distracted), blessed = Yes(Queen, Confessed);
         Condition drinking = No(Commander, Distracted), unblessed = No(Queen, Confessed);
 
@@ -575,12 +577,12 @@ internal static partial class StoryGraphBuilder
 
         // Chancellor and Treasurer: glum unless the King can still be reached.
         Dancer(Chancellor, 2, "Ch_Dance", null);
-        Dancer(Chancellor, 2, "Ch_Reform", If(blessed, NotHeard(Treasurer, Approved)), Hush("SD2-H2"));
+        Dancer(Chancellor, 2, "Ch_Reform", If(sober, NotHeard(Treasurer, Approved)), Hush("SD2-H2"));
         Talker(Treasurer, 3, "T_Vents_P4", "CB10R", If(Heard(Treasurer, Approved)), null, null, s_Vents, null,
             autoStarts: true);
         Talker(Treasurer, 3, "T_Dance", "CB10B", null, Hush("CB10B-H1"), FromChapter(1), new[] { "CB10B-Q1", "CB10B-Q2" },
             "CB10B-Z1", new[] { OnSong(Approved, State(Treasurer, EmotionalState.Angry)) });
-        Talker(Treasurer, 3, "T_Reform", "SD2", If(blessed, NotHeard(Treasurer, Approved)), Hush("SD2-H1"), null,
+        Talker(Treasurer, 3, "T_Reform", "SD2", If(sober, NotHeard(Treasurer, Approved)), Hush("SD2-H1"), null,
             new[] { "SD2-Q1", "SD2-Q2", "SD2-Q3", "SD2-J" }, "SD2-Z1");
         Trudges(Chancellor, EmotionalState.Sad, drinking, unblessed);
         Hops(Chancellor, EmotionalState.Happy, sober);
@@ -594,17 +596,17 @@ internal static partial class StoryGraphBuilder
         Condition notPitching = No(Commander, ToPriest);
         Talker(Priest, 4, "Pr_DanceSulk", "CB02", If(notPitching), Hush("CB02-H1", "CB02-H2"),
             FromChapter(1).Append(No(Devil, PriestSolved)).ToArray(), s_Sulk, "CB02-Z1");
-        Talker(Priest, 4, "Pr_Party", "SD3", If(blessed, notPitching), Hush("SD3-H1"), null,
+        Talker(Priest, 4, "Pr_Party", "SD3", If(sober, notPitching), Hush("SD3-H1"), null,
             new[] { "SD3-Q1", "SD3-Q2", "SD3-Q3", "SD3-J" }, "SD3-Z1");
         Dancer(Commander, 5, "C_Dance", If(notPitching), Hush("CB11-H1"));
-        Dancer(Commander, 5, "C_DanceCaught", If(Heard(Duchess, NoMoney), notPitching, unblessed), Hush("CB11-H2"));
-        Dancer(Commander, 5, "C_Party", If(blessed, notPitching));
+        Dancer(Commander, 5, "C_DanceCaught", If(Heard(Duchess, NoMoney), notPitching, drinking), Hush("CB11-H2"));
+        Dancer(Commander, 5, "C_Party", If(sober, notPitching));
         Trudges(Priest, EmotionalState.Sad, drinking, unblessed, notPitching);
         Hops(Priest, EmotionalState.Happy, sober, notPitching);
         Hops(Priest, EmotionalState.Happy, blessed, notPitching);
         Hops(Commander, EmotionalState.Happy, NotHeard(Duchess, NoMoney), notPitching);
-        Trudges(Commander, EmotionalState.Sad, Heard(Duchess, NoMoney), notPitching, unblessed);
-        Hops(Commander, EmotionalState.Happy, blessed, notPitching);
+        Trudges(Commander, EmotionalState.Sad, Heard(Duchess, NoMoney), notPitching, drinking);
+        Hops(Commander, EmotionalState.Happy, sober, notPitching);
 
         // Duchess and Princess, the gossips. Once the Commander leaves the Duchess has nobody to talk about him with.
         Talker(Duchess, 6, "D_Dance", "CB11", null, null, FromChapter(1), new[] { "CB11-Q1", "CB11-J", "CB11-Q2" }, "CB11-Z1",
@@ -613,13 +615,13 @@ internal static partial class StoryGraphBuilder
                 OnSong(NoMoney, All(Replies("CB09-R1"), State(Commander, EmotionalState.Sad))),
                 Herring(Approved, "RH07"), Herring(Forgiveness, "RH15"),
             });
-        Talker(Duchess, 6, "D_DanceCaught", "CB11_Caught", If(Heard(Duchess, NoMoney), unblessed), null, FromChapter(1),
+        Talker(Duchess, 6, "D_DanceCaught", "CB11_Caught", If(Heard(Duchess, NoMoney), drinking), null, FromChapter(1),
             new[] { "CB11-Q3", "CB11-Q4", "CB11-Q5" }, "CB11-Z2",
             new[] { SendsToPriest(), Herring(Approved, "RH07"), Herring(Forgiveness, "RH15") });
-        Dancer(Duchess, 6, "D_Doors", If(blessed), Hush("SD4-H1"));
+        Dancer(Duchess, 6, "D_Doors", If(sober), Hush("SD4-H1"));
         Dancer(Duchess, 6, "D_DanceAlone", null);
         Dancer(Princess, 7, "Prn_P4", null);
-        Talker(Princess, 7, "Prn_Doors", "SD4", If(blessed), null, null, new[] { "SD4-Q1", "SD4-Q2", "SD4-Q3", "SD4-J" },
+        Talker(Princess, 7, "Prn_Doors", "SD4", If(sober), null, null, new[] { "SD4-Q1", "SD4-Q2", "SD4-Q3", "SD4-J" },
             "SD4-Z1");
         Hops(Duchess, EmotionalState.NoValue);
         Hops(Princess, EmotionalState.Neutral);

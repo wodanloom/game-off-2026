@@ -1030,13 +1030,13 @@
     {
       "entry": "C_DanceCaught_1_Ch1",
       "copies": "C_DanceCaught_1",
-      "note": "the builder's C_DanceCaught_1: in the round, caught out, step 1",
+      "note": "the builder's C_DanceCaught_1: in the round, caught out and still drinking, step 1",
       "who": "Commander",
       "hours": { "from": 22, "to": 23 },
       "when": [
         { "who": "Duchess", "heard": "Story_NoMoney" },
         { "who": "Commander", "fact": "ToPriest", "is": false },
-        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "Commander", "fact": "Distracted", "is": false },
         { "who": "RedBaron", "fact": "DanceStep", "is": 0 }
       ],
       "to": "Story_Ring_6",
@@ -1052,13 +1052,13 @@
     {
       "entry": "C_DanceCaught_2_Ch1",
       "copies": "C_DanceCaught_2",
-      "note": "the builder's C_DanceCaught_2: in the round, caught out, step 2",
+      "note": "the builder's C_DanceCaught_2: in the round, caught out and still drinking, step 2",
       "who": "Commander",
       "hours": { "from": 22, "to": 23 },
       "when": [
         { "who": "Duchess", "heard": "Story_NoMoney" },
         { "who": "Commander", "fact": "ToPriest", "is": false },
-        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "Commander", "fact": "Distracted", "is": false },
         { "who": "RedBaron", "fact": "DanceStep", "is": 1 }
       ],
       "to": "Story_Ring_7",
@@ -1074,13 +1074,13 @@
     {
       "entry": "C_DanceCaught_3_Ch1",
       "copies": "C_DanceCaught_3",
-      "note": "the builder's C_DanceCaught_3: in the round, caught out, step 3",
+      "note": "the builder's C_DanceCaught_3: in the round, caught out and still drinking, step 3",
       "who": "Commander",
       "hours": { "from": 22, "to": 23 },
       "when": [
         { "who": "Duchess", "heard": "Story_NoMoney" },
         { "who": "Commander", "fact": "ToPriest", "is": false },
-        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "Commander", "fact": "Distracted", "is": false },
         { "who": "RedBaron", "fact": "DanceStep", "is": 2 }
       ],
       "to": "Story_Ring_8",
@@ -1096,13 +1096,13 @@
     {
       "entry": "C_DanceCaught_4_Ch1",
       "copies": "C_DanceCaught_4",
-      "note": "the builder's C_DanceCaught_4: in the round, caught out, step 4",
+      "note": "the builder's C_DanceCaught_4: in the round, caught out and still drinking, step 4",
       "who": "Commander",
       "hours": { "from": 22, "to": 23 },
       "when": [
         { "who": "Duchess", "heard": "Story_NoMoney" },
         { "who": "Commander", "fact": "ToPriest", "is": false },
-        { "who": "Queen", "fact": "Confessed", "is": false },
+        { "who": "Commander", "fact": "Distracted", "is": false },
         { "who": "RedBaron", "fact": "DanceStep", "is": 3 }
       ],
       "to": "Story_Ring_9",
@@ -1118,11 +1118,11 @@
     {
       "entry": "C_Party_1_Ch1",
       "copies": "C_Party_1",
-      "note": "the builder's C_Party_1: in the round, the lovers blessed, step 1",
+      "note": "the builder's C_Party_1: in the round, Forgiveness+ sung, step 1",
       "who": "Commander",
       "hours": { "from": 22, "to": 23 },
       "when": [
-        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Commander", "fact": "Distracted", "is": true },
         { "who": "Commander", "fact": "ToPriest", "is": false },
         { "who": "RedBaron", "fact": "DanceStep", "is": 0 }
       ],
@@ -1131,11 +1131,11 @@
     {
       "entry": "C_Party_2_Ch1",
       "copies": "C_Party_2",
-      "note": "the builder's C_Party_2: in the round, the lovers blessed, step 2",
+      "note": "the builder's C_Party_2: in the round, Forgiveness+ sung, step 2",
       "who": "Commander",
       "hours": { "from": 22, "to": 23 },
       "when": [
-        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Commander", "fact": "Distracted", "is": true },
         { "who": "Commander", "fact": "ToPriest", "is": false },
         { "who": "RedBaron", "fact": "DanceStep", "is": 1 }
       ],
@@ -1144,11 +1144,11 @@
     {
       "entry": "C_Party_3_Ch1",
       "copies": "C_Party_3",
-      "note": "the builder's C_Party_3: in the round, the lovers blessed, step 3",
+      "note": "the builder's C_Party_3: in the round, Forgiveness+ sung, step 3",
       "who": "Commander",
       "hours": { "from": 22, "to": 23 },
       "when": [
-        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Commander", "fact": "Distracted", "is": true },
         { "who": "Commander", "fact": "ToPriest", "is": false },
         { "who": "RedBaron", "fact": "DanceStep", "is": 2 }
       ],
@@ -1157,11 +1157,11 @@
     {
       "entry": "C_Party_4_Ch1",
       "copies": "C_Party_4",
-      "note": "the builder's C_Party_4: in the round, the lovers blessed, step 4",
+      "note": "the builder's C_Party_4: in the round, Forgiveness+ sung, step 4",
       "who": "Commander",
       "hours": { "from": 22, "to": 23 },
       "when": [
-        { "who": "Queen", "fact": "Confessed", "is": true },
+        { "who": "Commander", "fact": "Distracted", "is": true },
         { "who": "Commander", "fact": "ToPriest", "is": false },
         { "who": "RedBaron", "fact": "DanceStep", "is": 3 }
       ],

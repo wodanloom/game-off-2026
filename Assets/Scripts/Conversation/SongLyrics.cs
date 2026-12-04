@@ -38,6 +38,7 @@ public class SongLyrics : MonoBehaviour
     private float typedAt;
     private float endedAt;
     private float hold;
+    private float extra;
     private int rushTo;
 
     public bool Playing => gameObject.activeSelf;
@@ -62,6 +63,8 @@ public class SongLyrics : MonoBehaviour
     public void Play(Song song, float hold)
     {
         this.hold = hold;
+        // for now: King is People and Privileged Monarch play longer
+        extra = song.Id switch { "Story_OnYourSide" => 3f, "Story_NeverLived" => 2.5f, _ => 0f };
         group.alpha = 1f;
         startedAt = Time.unscaledTime;
         typedAt = endedAt = -1f;
@@ -86,7 +89,7 @@ public class SongLyrics : MonoBehaviour
             typewriter.SetTypewriterSpeed(1f);
         }
         if (typedAt < 0f) return;
-        float fadeFrom = endedAt >= 0f ? endedAt : Mathf.Max(typedAt + hold, startedAt + seconds - fadeSeconds);
+        float fadeFrom = endedAt >= 0f ? endedAt : Mathf.Max(typedAt + hold, startedAt + seconds - fadeSeconds) + extra;
         float fade = Mathf.Clamp01((Time.unscaledTime - fadeFrom) / fadeSeconds);
         group.alpha = 1f - fade;
         if (fade >= 1f) gameObject.SetActive(false);
