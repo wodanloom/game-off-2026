@@ -45,7 +45,7 @@ internal static partial class StoryGraphBuilder
         Ending("0", P1, End, If(InChapter(0), Heard(Princess, Girlfriend), No(Knight, ToldOff)), Ready(Princess),
             If(InChapter(0), Yes(Knight, ToldOff)), KnightAlone, 6f, Princess, SawTellOff);
         Moment(P1, End, "DS1", If(InChapter(0), Yes(Knight, ToldOff)),
-            new[] { "DS1-1", "DS1-2" }, SetChapter(1), Restart());
+            new[] { "DS1-1", "DS1-2" }, SetChapter(1), Restart("Act 1", "Clergy Blues"));
         TutorialRetries();
 
         // Chapter 1, Clergy Blues
@@ -58,15 +58,15 @@ internal static partial class StoryGraphBuilder
         // the King's and the Priest's own lines
         string[] ds2 = { "DS2-1", "DS2-2" };
         Condition[] solved = If(InChapter(1), Yes(Devil, PriestSolved), Yes(Queen, SentHome));
-        Moment(FirstChapterReactions, P5, End, "DS2", solved, ds2, SetChapter(2), Restart());
-        Moment(P5, End, "DS2_Close", solved.Append(Closing()).ToArray(), ds2, SetChapter(2), Restart());
+        Moment(FirstChapterReactions, P5, End, "DS2", solved, ds2, SetChapter(2), Restart("Act 2", "Affair Royale"));
+        Moment(P5, End, "DS2_Close", solved.Append(Closing()).ToArray(), ds2, SetChapter(2), Restart("Act 2", "Affair Royale"));
 
         // Chapter 2, Royal Affair
         Moment(P3, End, "DS3", If(InChapter(2), Yes(Queen, Confessed)), new[] { "DS3-1", "DS3-2", "DS3-J" });
         Ending("2", P5, End, If(InChapter(2), Yes(Queen, Confessed), No(Knight, DeathAnnounced)), null,
             If(InChapter(2), Yes(Knight, DeathAnnounced)), ByKing, 7f, Queen, SawDeath);
         Moment(P5, End, "DS4", If(InChapter(2), Yes(Knight, DeathAnnounced), Closing()),
-            new[] { "DS4-1", "DS4-J", "DS4-2" }, SetChapter(3), Restart());
+            new[] { "DS4-1", "DS4-J", "DS4-2" }, SetChapter(3), Restart("Act 3", "Short Live The King"));
 
         // Chapter 3, Communist King
         Moment(P1, P2, "PR2", If(InChapter(3)), new[] { "PR2-1" });

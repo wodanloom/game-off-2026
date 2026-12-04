@@ -1190,9 +1190,11 @@ internal static partial class StoryGraphBuilder
                 made.Add(SetChapter(chapter));
                 continue;
             }
-            if (item is JObject restarting && (bool?)restarting["restart"] == true)
+            // "restart": true, or { "chapter": "Act 3", "chapterName": "..." }, the title shown as the new day fades in the first time
+            if (item is JObject restarting && restarting["restart"] is JToken restart
+                && (restart.Type == JTokenType.Object || restart.Type == JTokenType.Boolean && (bool)restart))
             {
-                made.Add(Restart());
+                made.Add(restart is JObject act ? Restart((string)act["chapter"] ?? "", (string)act["chapterName"] ?? "") : Restart());
                 continue;
             }
             if (item is JObject called && called["scripted"] != null)

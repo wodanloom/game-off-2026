@@ -59,7 +59,7 @@
     {
       "moment": "DS4",
       "copies": "DS4",
-      "note": "the builder's DS4, the end of chapter 2: once the Queen has told the court the King is dead, as the day closes, the Devil sends the jester on to chapter 3",
+      "note": "the builder's DS4, the end of chapter 2: the first time the King dies, once the Queen has told the court, as the day closes, the Devil sends the jester on to chapter 3; the new day fades in under \"Act 3: Short Live The King\"",
       "hours": { "from": 23, "to": 24 },
       "onChapters": [2],
       "when": [
@@ -81,7 +81,9 @@
       ],
       "sets": [
         { "chapter": 3 },
-        { "restart": true }
+        {
+          "restart": { "chapter": "Act 3", "chapterName": "Short Live The King" }
+        }
       ]
     },
     {
