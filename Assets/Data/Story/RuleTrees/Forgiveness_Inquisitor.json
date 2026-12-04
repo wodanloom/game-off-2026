@@ -42,17 +42,17 @@
         ],
         "lines": [
           { "speaker": "King", "text": "Hold up. Say that again. Slower. The part with the button." },
-          { "speaker": "Treasurer", "text": "Forty-one crowns, Sire, and no plan but mine." },
-          { "speaker": "Treasurer", "text": "The kingdom has no money.", "song": "Story_NoMoney" },
-          { "speaker": "King", "text": "Gracious Goodness. How long has this been going on?" },
+          { "speaker": "Treasurer", "text": "Forty-one crowns, Sire, and no plan, but mine." },
+          { "speaker": "Treasurer", "text": "If you read it-", "song": "Story_NoMoney" },
+          { "speaker": "King", "text": "I will, and I promise I will make excuses no longer." },
           { "speaker": "King", "text": "...The baker pays so his betters needn't. And I let it be." },
-          { "speaker": "Chancellor", "text": "It's always been that way, Your Majesty. That's the trouble." },
-          { "speaker": "King", "text": "Then it goes in my speech. Let the council clutch their pearls." },
+          { "speaker": "Chancellor", "text": "Your majesty, many in the council own bakeries." },
+          { "speaker": "King", "text": "Then they will not enjoy the speech I am preparing." },
           { "speaker": "Inquisitor", "text": "Bahh <shake size=75%>monarchs</shake> <size=85%>and their fake promises</size>" },
-          { "speaker": "King", "text": "Excuse me? did you say anything sir..." },
-          { "speaker": "Inquisitor", "text": "Just that uhmm... the council will never allow it. And people can't afford..." },
-          { "speaker": "King", "text": "You don't have to worry the king is tha king for a reason." },
-          { "speaker": "Inquisitor", "text": "... riiight <size=75%>he's never lived in reality</size>", "song": "Story_NeverLived" },
+          { "speaker": "King", "text": "Did you say something, my friend?" },
+          { "speaker": "Inquisitor", "text": "I didn't- I mean- Won't there be trouble?" },
+          { "speaker": "King", "text": "You don't have to worry. The king is so for a reason." },
+          { "speaker": "Inquisitor", "text": "... riiight <size=75%>he'd never dirty his boots.</size>", "song": "Story_NeverLived" },
           { "speaker": "Chancellor", "text": "A sober King listens", "journal": true, "where": "Around eight, before the throne, with nary a drop in him." }
         ],
         "then": [
@@ -70,15 +70,15 @@
       ],
       "overrides": ["I_Statue"],
       "before": [
-        { "speaker": "Inquisitor", "text": "Excuse me, your majesty" },
-        { "speaker": "Inquisitor", "text": "I have something to attend to" },
-        { "speaker": "King", "text": "Go ahead young lad" }
+        { "speaker": "Inquisitor", "text": "Excuse me, your majesty." },
+        { "speaker": "Inquisitor", "text": "I have something to attend to." },
+        { "speaker": "King", "text": "Go forth, old friend." }
       ],
       "to": "Behind_NorthWest_Column",
       "walking": [
         { "pause": 2 },
-        { "speaker": "King", "text": "I thought he was younger..." },
-        { "speaker": "King", "text": "and less... formidable" }
+        { "speaker": "King", "text": "Huh... When did the Inquisitor become so..." },
+        { "speaker": "King", "text": "formidably bodied?" }
       ]
     },
     {
@@ -115,7 +115,7 @@
             { "speaker": "Inquisitor", "text": "...walk away, fool..." }
           ],
           "closing": [
-            { "speaker": "Inquisitor", "text": "Dance on. The b-bread line doesn't. As you... as you were." }
+            { "speaker": "Inquisitor", "text": "Dance on... As you were." }
           ]
         },
         {
@@ -125,9 +125,9 @@
             "lines": [
               { "speaker": "Inquisitor", "text": "W-who's there? A jester. You're l-looking right at me." },
               { "speaker": "Inquisitor", "text": "Go dance, fool. Nothing in here is a joke. Or a song." },
-              { "speaker": "Inquisitor", "text": "He talks about bread, then drinks it away. Nothing ever shifts." },
-              { "speaker": "Inquisitor", "text": "I've jailed a hundred hungry people for a crown that never moves. Somebody has to..." },
-              { "speaker": "Inquisitor", "text": "Give me one reason he's worth saving." }
+              { "speaker": "Inquisitor", "text": "He talks about wealth, then drinks it away. Nothing ever shifts." },
+              { "speaker": "Inquisitor", "text": "The man from whom I stole this outfit only ever punished the meek!" },
+              { "speaker": "Inquisitor", "text": "A king that's never walked on the streets doesn't deserve to rule over them!" }
             ],
             "songs": [
               {
@@ -264,7 +264,7 @@
                 { "speaker": "Inquisitor", "text": "...walk away, fool..." }
               ],
               "closing": [
-                { "speaker": "Inquisitor", "text": "Dance on. The b-bread line doesn't. As you... as you were." }
+                { "speaker": "Inquisitor", "text": "Dance on... As you were." }
               ]
             }
           ]

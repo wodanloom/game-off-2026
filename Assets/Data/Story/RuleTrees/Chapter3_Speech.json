@@ -40,13 +40,19 @@
         "waitEntry": false,
         "wait": 2,
         "lines": [
-          { "speaker": "King", "text": "Friends. I drank because nothing here could change. I was wrong. Watch." },
-          { "speaker": "King", "text": "By royal decree, tonight the bread tax ends. Who owns the oven pays, not who kneads." },
-          { "speaker": "King", "text": "The church's reserves become grain. No one is ever jailed for being hungry again." },
+          { "speaker": "King", "text": "Friends. I drank because nothing here could change. Or so I said to myself." },
+          { "speaker": "King", "text": "By royal decree, tonight the bakeries become property of the state. Who owns the oven pays, not who kneads." },
+          { "speaker": "King", "text": "The church's reserves become grain. My inquisitor will jail the greedy, not the needy!" },
           { "speaker": "King", "text": "Every child learns to read. Every healer sees you, and asks no coin." },
-          { "speaker": "King", "text": "And once a year, you all vote on whether I keep this hat." },
-          { "speaker": "King", "text": "From that throne you all looked small. Tonight I stand with you, and we shift." },
-          { "speaker": "King", "text": "I love you all. Even you. I'll be here, awake, to see it through." }
+          {
+            "speaker": "King",
+            "text": "And once every corrupt council member is behind bars, you all vote on whether I keep this hat. From this throne you all looked small. Tonight I stand with you, and we shift."
+          },
+          {
+            "speaker": "King",
+            "text": "It took the perseverance of our brilliant treasurer along with our cunning chancellor. The courage of my sexy beloved, and my sexy best friend... And one nosy Jester. But I see things clearly now. "
+          },
+          { "speaker": "King", "text": "I- I love you all! Even you, Commander. Just stop being such a weirdo." }
         ],
         "after": [
           { "who": "King", "fact": "SpeechGood" }
@@ -152,8 +158,8 @@
           { "who": "King", "fact": "SpeechGood", "is": true }
         ],
         "lines": [
-          { "speaker": "Duchess", "text": "A vote! I do love a boat. And everybody's in love, too!" },
-          { "speaker": "Duchess", "text": "Well. That darling young woman from a faraway land... The Princess is still single." }
+          { "speaker": "Duchess", "text": "I liked the bit about loving us all." },
+          { "speaker": "Duchess", "text": "Does that mean the court is a polycule now?" }
         ]
       }
     },
@@ -192,8 +198,8 @@
           { "who": "King", "fact": "SpeechGood", "is": true }
         ],
         "lines": [
-          { "speaker": "Commander", "text": "Elections? Bro. I'm running. Platform: banners." },
-          { "speaker": "Commander", "text": "No more wine runs, baby. Premium retirement." }
+          { "speaker": "Commander", "text": "Elections? Bro. I'm running. Platform: vino for all." },
+          { "speaker": "Commander", "text": "Egalitarism Plus, baby!" }
         ]
       }
     },

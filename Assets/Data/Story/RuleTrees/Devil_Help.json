@@ -53,7 +53,7 @@
       ],
       "wait": 2,
       "lines": [
-        { "speaker": "Devil", "text": "King died twice hint here" }
+        { "speaker": "Devil", "text": "I do love seeing this tragedy play over and over again, but you might want to try to save the king?" }
       ]
     },
     {
@@ -72,8 +72,8 @@
         {
           "speaker": "Devil",
           "text": "The King was alone when he died",
-          "journal": "the King was alone",
-          "where": "He retired to his chambers, and the court went dancing."
+          "journal": "The King got an unwanted visitor",
+          "where": "Someone broke into the King's chamber during the dance."
         },
         { "speaker": "Devil", "text": "...Except, look. Same throne, same council, new backside on the chair. That's no Shift." },
         { "speaker": "Devil", "text": "A living king with ideas, though? THAT breaks everything. I'm not picky how it breaks." },
@@ -96,10 +96,12 @@
         "closing"
       ],
       "lines": [
-        { "speaker": "Devil", "text": "Bread for bakers! A VOTE on the crown! Nobody upstairs saw that coming." },
-        { "speaker": "Devil", "text": "That's your Determinance Shift: destiny jumping its rails. Pure, glorious chaos." },
-        { "speaker": "Devil", "text": "A kinder world. How dreadfully satisfying. I'm gonna be sick." },
-        { "speaker": "Devil", "text": "And if anyone upstairs asks: you never saw me." }
+        { "speaker": "Devil", "text": "Just think how much VIOLENCE this royal revolution will inccur. Marches, war, brutalist buildings everywhere!" },
+        { "speaker": "Devil", "text": "And- yes, also \"justice and equality\" or whatever. You can have this one, libs." },
+        { "speaker": "Devil", "text": "A kinder world is one ripe with opportunities for me to intervene." },
+        { "speaker": "Devil", "text": "So, who knows, if enough people likes this game despite all the obtuse dialogues and funky navigation..." },
+        { "speaker": "Devil", "text": "We could do this again... Just without the saccarine, lovey-dovey ending next time." },
+        { "speaker": "Devil", "text": "Anywhats... ROLL CREDITS." }
       ],
       "sets": [
         { "chapter": 4 },

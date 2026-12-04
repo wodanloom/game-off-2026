@@ -20,11 +20,11 @@
           "before": [
             { "speaker": "Princess", "text": "...", "seconds": 2 },
             { "pause": 1 },
-            { "speaker": "Princess", "text": "Getting bored..." }
+            { "speaker": "Princess", "text": "Huh. Bon, ben." }
           ],
           "to": "beside NorthTableLeft",
           "walking": [
-            { "speaker": "Princess", "text": "Mine now.", "seconds": 3 }
+            { "speaker": "Princess", "text": "Oh! Duchess, ma belle!", "seconds": 3 }
           ],
           "talk": {
             "id": "PD01",
@@ -34,17 +34,17 @@
               "loops": -1,
               "onScreen": false,
               "lines": [
-                { "speaker": "Princess", "text": "...so, Duchess..." },
+                { "speaker": "Princess", "text": "...spécimens..." },
                 { "pause": 1.2 },
-                { "speaker": "Princess", "text": "Duchess tell me about that handsome <wiggle>squire</wiggle>", "seconds": 3 }
+                { "speaker": "Princess", "text": "...Commander... <wiggle>flirt?</wiggle>", "seconds": 3 }
               ]
             },
             "lines": [
-              { "speaker": "Princess", "text": "Is this seat warm from him or the fire?" },
-              { "speaker": "Duchess", "text": "<wiggle>Both</wiggle>, darling. Sit.", "seconds": 3 },
-              { "speaker": "Princess", "text": "Uhhg..." },
-              { "speaker": "Princess", "text": "I'd rather not, he gives me the <swing>creeps</swing>" },
-              { "speaker": "Duchess", "text": "Haha" }
+              { "speaker": "Princess", "text": "Such interesting, uh- <i>spécimens</i> this night, eh?" },
+              { "speaker": "Duchess", "text": "You said it, dear. Interesting <i>special men</i> indeed!", "seconds": 3 },
+              { "speaker": "Princess", "text": "This man with the <i>champignon</i> hair..." },
+              { "speaker": "Princess", "text": "He is... <i>un flirt</i> of yours?" },
+              { "speaker": "Duchess", "text": "The Commander? Hahahaha, ew. No." }
             ]
           }
         },
@@ -67,25 +67,25 @@
           "talk": {
             "id": "PI01",
             "hush": [
-              { "speaker": "Princess", "text": "...mmm they seem intresting..." }
+              { "speaker": "Princess", "text": "... what fun costume..." }
             ],
             "lines": [
-              { "speaker": "Princess", "text": "Sooo Monsieur, what do you do here." },
+              { "speaker": "Princess", "text": "So... What does an <i>Inquisiteur</i> actually do?" },
               { "speaker": "Inquisitor", "text": "...Mhmm" },
-              { "speaker": "Inquisitor", "text": "You know inquisitor things..." },
+              { "speaker": "Inquisitor", "text": "You know. Inquisitor things..." },
               { "speaker": "Princess", "text": "Uhh, like what? do tell" },
               { "speaker": "Inquisitor", "text": "Chopping..." },
               { "speaker": "Inquisitor", "text": "things" },
-              { "speaker": "Princess", "text": "What things?? is that why you wear such a tight outfit" },
-              { "speaker": "Princess", "text": "It doesn't look bad, not a tiny bit." },
-              { "speaker": "Princess", "text": "But in such prosperous kingdom, wouldn't the bestow you with something more..." },
-              { "speaker": "Princess", "text": "<wiggle>Glamorous</wiggle>" },
+              { "speaker": "Princess", "text": "And this costume, is it comfortable for choppings?" },
+              { "speaker": "Princess", "text": "Is it not a little… <i>trop juste</i>, no? " },
+              { "speaker": "Princess", "text": "Would it not be better to chop with... comfortable clothes?" },
+              { "speaker": "Princess", "text": "I can suggest this to your King. A bigger budget for uniforms!" },
               { "speaker": "Inquisitor", "text": "HA!" },
               { "speaker": "Inquisitor", "text": "This kingdom can't even feed their nobles.", "song": "Story_NoMoney" },
               { "speaker": "Inquisitor", "text": "You see anyone touching that turkey?" },
-              { "speaker": "Inquisitor", "text": "It expired 5 days ago" },
-              { "speaker": "Princess", "text": "... Oh. How..." },
-              { "speaker": "Princess", "text": "Audacious of you sir" },
+              { "speaker": "Inquisitor", "text": "It expired 5 days ago." },
+              { "speaker": "Princess", "text": "Oh. How-" },
+              { "speaker": "Princess", "text": "-audacious of you, monsieur inquisiteur." },
               {
                 "speaker": "Princess",
                 "text": "Then I'll keep an eye on you.",
@@ -93,12 +93,12 @@
                 "where": "By the north-west column, once the Knight has left her."
               }
             ],
-             "then": [
+            "then": [
               { "speaker": "Princess", "text": "<size=90%>...what a drag</size>" },
               { "pause": 3.2 },
               { "speaker": "Princess", "text": "<size=90%> I wish the dutches wasn't with</size>" },
-               { "speaker": "Princess", "text": "..." },
-               { "speaker": "Princess", "text": "<dangle size=90%>Him</dangle>" }
+              { "speaker": "Princess", "text": "..." },
+              { "speaker": "Princess", "text": "<dangle size=90%>Him</dangle>" }
             ],
             "after": [
               { "who": "Princess", "emotion": "Sad", "fact": "WatchesInquisitor", "activity": "None" }

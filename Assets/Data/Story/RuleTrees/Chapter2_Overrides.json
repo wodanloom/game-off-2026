@@ -64,9 +64,10 @@
                 "pace": "bubble",
                 "gap": 0,
                 "lines": [
-                  { "speaker": "Queen", "text": "Everyone, if you please. Please stay where you are." },
-                  { "speaker": "Queen", "text": "The King went to work on his speech. Alone." },
-                  { "speaker": "Queen", "text": "He won't be giving it. He won't be doing anything, ever again." }
+                  { "speaker": "Queen", "text": "I don't know how to say this.... Our king- my beloved..." },
+                  { "speaker": "Queen", "text": "He was tinkering with his speech... He was so exicted, and someone-" },
+                  { "speaker": "Queen", "text": "-a monster! They must have broken into his chamber, and- Oh, my darling!" },
+                  { "speaker": "Queen", "text": "I'm afraid our King won't be addressing the court tonight... Or ever again." }
                 ]
               }
             }
@@ -97,15 +98,16 @@
         "gate": ["from chapter 1"],
         "autoStarts": true,
         "lines": [
-          { "speaker": "Queen", "text": "Everyone, if you please. Please stay where you are." },
+          { "speaker": "Queen", "text": "I don't know how to say this.... Our king- my beloved..." },
           {
             "speaker": "Queen",
-            "text": "The King went to work on his speech. Alone.",
-            "journal": "the King was alone",
-            "where": "He retired to his chambers, and the court went dancing."
+            "text": "He was tinkering with his speech... He was so exicted, and someone-",
+            "journal": "The King got an unwanted visitor",
+            "where": "Someone broke into the King's chamber during the dance."
           },
-          { "speaker": "Queen", "text": "He won't be giving it. He won't be doing anything, ever again." },
-          { "speaker": "Knight", "text": "I should've been at his door. I'm always at his door." }
+          { "speaker": "Queen", "text": "-a monster! They must have broken into his chamber, and- Oh, my darling!" },
+          { "speaker": "Queen", "text": "I'm afraid our King won't be addressing the court tonight... Or ever again." },
+          { "speaker": "Knight", "text": "My king... I should have been with you!" }
         ],
         "after": [
           { "who": "Knight", "fact": "DeathAnnounced" },
@@ -287,9 +289,9 @@
       "overrides": ["Q_After", "Q_P3", "Q_P3_Wait", "Q_Hold", "Q_Hold_Wait"],
       "to": "Queen_After_Confession",
       "walking": [
-        { "speaker": "King", "text": "Godspeed" },
-        { "speaker": "Knight", "text": "Woah that wasn't bad" },
-        { "speaker": "Queen", "text": "Such a wonderful man" }
+        { "speaker": "King", "text": "Don't have too much fun without me!" },
+        { "speaker": "Knight", "text": "Woah, that wasn't bad at all." },
+        { "speaker": "Queen", "text": "He's a wonderful man." }
       ]
     },
     {
@@ -325,7 +327,7 @@
                 "mode": "Reply",
                 "starts": "Whenever",
                 "lines": [
-                  { "speaker": "King", "text": "I need some time to work on my speech" }
+                  { "speaker": "King", "text": "I'll need to do heavy rewrites for my address." }
                 ]
               }
             }
@@ -335,12 +337,12 @@
       "talk": {
         "id": "KJ01",
         "lines": [
-          { "speaker": "King", "text": "Hi jester" },
-          { "speaker": "King", "text": "Your performance last fall" },
-          { "speaker": "King", "text": "Tell me how did you have time to write such magnum opus" },
-          { "speaker": "King", "text": "..." },
-          { "speaker": "King", "text": "I see a quiet guy" },
-          { "speaker": "King", "text": "After these reforms more people will have time to do what they're passion divulges" }
+          { "speaker": "King", "text": "Jester, lad! Hello." },
+          { "speaker": "King", "text": "You're- you're probably not called \"Jester\", that would be silly." },
+          { "speaker": "King", "text": "Apologies, I vow to remember my subjects' names from now on." },
+          { "speaker": "King", "text": "Or my name isn't Sabatián Lopezio The Third." },
+          { "speaker": "King", "text": "What, did you think my name was just \"King\"?" },
+          { "speaker": "King", "text": "It seems we're more alike than you thought!" }
         ],
         "songs": [
           {
@@ -385,8 +387,9 @@
         "id": "KJ02",
         "autoStarts": true,
         "lines": [
-          { "speaker": "King", "text": "Oh no" },
-          { "speaker": "King", "text": "I'm on your side", "song": "Story_OnYourSide" }
+          { "speaker": "King", "text": "What? I grew up a thatcher's son! Ended up on the throne through a whacky series of misadventures." },
+          { "speaker": "King", "text": "It was a whole \"Pauper and Prince\" situation. Crazy, I know." },
+          { "speaker": "King", "text": "The King is People", "song": "Story_OnYourSide" }
         ]
       }
     },
@@ -404,7 +407,7 @@
       "overrides": ["CALL2"],
       "wait": 4,
       "lines": [
-        { "speaker": "Devil", "text": "Something's wrong. The Queen wants everyone at the throne. Go!" }
+        { "speaker": "Devil", "text": "You'll want to hear what the Queen has to say. It sounds wonderfully tragic." }
       ]
     }
   ]

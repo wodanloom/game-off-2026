@@ -159,7 +159,7 @@
         {
           "note": "autosays: said once he is there",
           "autoOnly": [
-            { "speaker": "Commander", "text": "Here's the wine, Sir" }
+            { "speaker": "Commander", "text": "Another cup of vino for the top dog." }
           ],
           "id": "C_Wine",
           "sets": [
@@ -1216,15 +1216,15 @@
         ],
         "lines": [
           { "speaker": "Commander", "text": "Yeah, so, we're pivoting. Pre-revenue. Super normal." },
-          { "speaker": "Duchess", "text": "Pre-Reverend? Like a tiny little priest?" },
-          { "speaker": "Commander", "text": "No! Like money that hasn't happened yet." },
+          { "speaker": "Duchess", "text": "Indeed. Those are all normal words that people would say." },
+          { "speaker": "Commander", "text": "Exactly. Normal people diversify capital sources all the time." },
           {
             "speaker": "Commander",
             "text": "The Commander doesn't know where the money will come from",
             "journal": true,
             "where": "Caught out at table. He'll still be fretting when the music starts."
           },
-          { "speaker": "Commander", "text": "...Where am I gonna find the money?" }
+          { "speaker": "Commander", "text": "I hate to ask this of a female, but do you have vesting money?" }
         ],
         "songs": [
           {
@@ -1232,7 +1232,7 @@
             "note": "solves chapter 1: he leaves to pitch the Priest",
             "replies": [
               { "speaker": "Commander", "text": "The church? Bro. BRO. Untapped market. Hold my goblet." },
-              { "speaker": "Duchess", "text": "Commander! Where are you absconding? Is it far?" }
+              { "speaker": "Duchess", "text": "You seem excited. Did something good happen?" }
             ],
             "sets": [
               { "who": "Commander", "emotion": "Happy" },
@@ -1244,9 +1244,9 @@
             "song": "Story_Forgiveness",
             "note": "he forgets the wine for good",
             "replies": [
-              { "speaker": "Commander", "text": "Wait. Premium forgiveness? Recurring revenue? SO many banners." },
-              { "speaker": "Commander", "text": "Duchess, babe, hold that thought. Forever, if possible." },
-              { "speaker": "Duchess", "text": "Certainly, dear. I shall nurse it like a baby." }
+              { "speaker": "Commander", "text": "Just my frickin' brain being genius is what happenned!" },
+              { "speaker": "Commander", "text": "I'll get that old dude with the dress to VC the whole thing!" },
+              { "speaker": "Duchess", "text": "I think it's a robe. Huh- maybe a toga?" }
             ],
             "sets": [
               { "who": "Commander", "emotion": "Happy" },
@@ -1255,7 +1255,7 @@
           }
         ],
         "then": [
-          { "speaker": "Duchess", "text": "...no money, darling..." }
+          { "speaker": "Duchess", "text": "...weird guy...funny words..." }
         ]
       }
     },
@@ -1283,8 +1283,8 @@
         ],
         "lines": [
           { "speaker": "Commander", "text": "So I walk up to the King. Alpha stance. Total sigma." },
-          { "speaker": "Duchess", "text": "Sigma! The little Greek one? How cultured." },
-          { "speaker": "Duchess", "text": "And what happened next? I'm positively nauseous with anticipation." },
+          { "speaker": "Duchess", "text": "Oh, you speak Greek? Κι εγώ!" },
+          { "speaker": "Duchess", "text": "So, you were greeking out, and then what happened?" },
           { "speaker": "Commander", "text": "BOOM. What happened was that I nailed it. I got A-pproved by our big dog, the King.", "song": "Story_KingApproved" },
           {
             "speaker": "Duchess",
@@ -1292,9 +1292,9 @@
             "journal": true,
             "where": "Boasted over the table nearest the throne, before the music."
           },
-          { "speaker": "Duchess", "text": "And the capital? Has he granted you the... remuneration, dear?" },
+          { "speaker": "Duchess", "text": "So... he's giving you money for your... Greek stuff?" },
           { "speaker": "Commander", "text": "Oh yeah. The stash. The seed round. Super liquid." },
-          { "speaker": "Duchess", "text": "Liquid? Oh no, did it spill?" },
+          { "speaker": "Duchess", "text": "Is that some sort of innuendo?" },
           {
             "speaker": "Commander",
             "text": "The Commander says the project is funded",
@@ -1308,7 +1308,7 @@
             "song": "Story_NoMoney",
             "note": "catches him out",
             "replies": [
-              { "speaker": "Duchess", "text": "How come there's no money? But, dear, wasn't it all consummated?" }
+              { "speaker": "Duchess", "text": "Didn't you say the King was going to give you his, uhm, wet money?" }
             ],
             "sets": [
               { "who": "Commander", "emotion": "Sad" },
@@ -1319,9 +1319,9 @@
             "song": "Story_Forgiveness",
             "note": "he forgets the wine for good",
             "replies": [
-              { "speaker": "Commander", "text": "Wait. Premium forgiveness? Recurring revenue? SO many banners." },
-              { "speaker": "Commander", "text": "Duchess, babe, hold that thought. Forever, if possible." },
-              { "speaker": "Duchess", "text": "Certainly, dear. I shall nurse it like a baby." }
+              { "speaker": "Commander", "text": "My frickin' brain is so genius!" },
+              { "speaker": "Commander", "text": "I'll get that old dude with the dress to VC the whole thing!" },
+              { "speaker": "Duchess", "text": "I think it's a robe. Huh- maybe a toga?" }
             ],
             "sets": [
               { "who": "Commander", "fact": "BoastAnswered" },
@@ -1333,8 +1333,8 @@
             "song": "Story_KingApproved",
             "herring": true,
             "replies": [
-              { "speaker": "Commander", "text": "Fool? Ha I wanna see your project..." },
-              { "speaker": "Commander", "text": "But maybe I can be your angel investor??" }
+              { "speaker": "Commander", "text": "Bro, you're literally the court's fool." },
+              { "speaker": "Commander", "text": "Come on, bro." }
             ]
           },
           {
@@ -1355,7 +1355,8 @@
         "then": [
           { "speaker": "Duchess", "text": "...fascinating, truly..." }
         ]
-      }
+      },
+      "edited": true
     },
     {
       "entry": "K_AudCo_Ch1",
@@ -1376,7 +1377,7 @@
         ],
         "lines": [
           { "speaker": "Commander", "text": "Your Basedness! Pitch time. A royal brand. Banners. SCALABLE banners." },
-          { "speaker": "King", "text": "Does it come with a full cup?" },
+          { "speaker": "King", "text": "Right... so my cupbearer is missing, and my cup is empty, so..." },
           { "speaker": "Commander", "text": "It comes with passive income, Sire. Ten-X the banners, the peasants buy merch–" },
           { "speaker": "King", "text": "Splendid. Fetch me my wine." },
           { "speaker": "Commander", "text": "Get your wine? I, uh– I mean. Haha, good one, bro." },
